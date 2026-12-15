@@ -1,1 +1,3 @@
-# love-letter
+# 情書 Love Letter
+
+2～6 人多人連線桌遊網頁版（經典版與2019六人版）。開啟 index.html 建立房間，朋友輸入房間碼加入。
