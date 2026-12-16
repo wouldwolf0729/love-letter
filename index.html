@@ -247,6 +247,18 @@ function activeVersion(){
 function dispVal(c,ver){return VERSIONS[verOf(ver||activeVersion())].disp[c];}
 function cardCount(c,ver){return VERSIONS[verOf(ver||activeVersion())].deck[c]||0;}
 function thresholdFor(n,ver){return VERSIONS[verOf(ver)].threshold[n]||4;}
+var DIFFS={
+ "easy":{label:"簡單",desc:"多隨機出牌與猜測，常猜已公開不可能的牌"},
+ "medium":{label:"中等",desc:"會用已知資訊與基本計數，偶有隨機"},
+ "hard":{label:"困難",desc:"記公開棄牌計數，守衛依剩餘機率猜，保護高牌"},
+ "expert":{label:"專家",desc:"完整記牌推理他人可能手牌，最佳出牌與目標"}};
+function diffOf(x){
+  var d=null;
+  if(typeof x==="string")d=x;
+  else if(x&&x.settings)d=x.settings.botDifficulty;
+  else if(x)d=x.botDifficulty;
+  return DIFFS[d]?d:"medium";}
+function diffLabel(x){return DIFFS[diffOf(x)].label;}
 var PEER_PREFIX="qing-shu-";
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -257,7 +269,7 @@ function cardLabel(v,ver){return dispVal(v,ver)+" 號・"+CARDS[v].name;}
 
 var client={mode:null,myName:"",code:"",peer:null,hostConn:null,conns:{},mySeatId:null,
   view:null,error:"",joining:false,solo:false,seenEventId:0,
-  home:{count:4,name:"",code:"",version:"2019"},
+  home:{count:4,name:"",code:"",version:"2019",difficulty:"medium"},
   ui:{selIdx:null,targetId:null,guess:null,keepIdx:null,order:[],turnKey:""}};
 var host=null,botTimer=null,countdownTimer=null,botToken=0,eventSeq=0,noticeSeq=0,splashTimer=null;
 function log(G,msg){G.log.unshift(msg);if(G.log.length>110)G.log.length=110;}
@@ -280,6 +292,7 @@ function makePlayer(seatId,name,isBot){
     know:{},notKnow:{},notice:null};}
 function normalizeSettings(G,s){
   s.version=verOf(s.version);
+  s.botDifficulty=diffOf(s.botDifficulty);
   /* 已加入真人超過經典版上限時，不能切到經典版 */
   if(G&&humans(G).length>VERSIONS[s.version].maxPlayers)s.version="2019";
   var maxP=VERSIONS[s.version].maxPlayers;
@@ -295,7 +308,7 @@ function hostCreateRoom(name,settings,solo){
   host.players.push(makePlayer("s1",name,false));
   client.mySeatId="s1";log(host,name+" 建立了房間。");
   if(solo){client.code="單人";startGame();}
-  else{client.view=viewFor(client.mySeatId);tryOpenPeer(0);render();}}
+  else{client.code="----";client.view=viewFor(client.mySeatId);tryOpenPeer(0);render();}}
 function tryOpenPeer(attempt){
   if(typeof Peer==="undefined"){client.error="連線元件載入失敗，請檢查網路後重新整理。";render();return;}
   var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",code="";
@@ -709,13 +722,58 @@ function publicCounts(G){
   G.players.forEach(function(p){p.discard.forEach(function(c){seen[c]++;});});
   G.removedOpen.forEach(function(c){seen[c]++;});
   return seen;}
+function botRandomMove(G,p){
+  var idxs=p.hand.map(function(c,i){return i;})
+    .filter(function(i){return !(forcedCountess(p.hand)&&p.hand[i]!==8);});
+  /* 簡單偶爾失誤打掉公主，但多數時候還是避開 */
+  if(idxs.length>1&&Math.random()<0.85)
+    idxs=idxs.filter(function(i){return p.hand[i]!==9;});
+  var idx=idxs[Math.floor(Math.random()*idxs.length)];
+  var card=p.hand[idx],targets=legalTargets(G,p,card);
+  var t=targets.length?targets[Math.floor(Math.random()*targets.length)]:null;
+  var guess=null;
+  if(card===1&&t){
+    var pool=VERSIONS[verOf(G)].cards.filter(function(v){return v!==1;});
+    guess=pool[Math.floor(Math.random()*pool.length)]; /* 可能猜到已全公開的牌 */
+  }
+  return {idx:idx,targetId:t?t.seatId:null,guess:guess};}
 function botChoose(G,p){
+  var diff=diffOf(G);
+  if(diff==="easy"&&Math.random()<0.78)return botRandomMove(G,p);
   var seen=publicCounts(G);
   var remain=CARDS.map(function(c,v){return cardCount(v,verOf(G))-seen[v];});
   p.hand.forEach(function(c){remain[c]--;});
   var unknownTotal=remain.reduce(function(a,b){return a+Math.max(0,b);},0)||1;
-  var late=G.deck.length<=4;
-  function keepVal(v){return v*(late?1.25:0.55)+(v===9?1.5:0);}
+  var late=G.deck.length<=4,veryLate=G.deck.length<=1;
+  var noise=diff==="easy"?6:diff==="medium"?1.4:diff==="hard"?0.35:0.08;
+  var useKnown=diff!=="easy",useCounts=diff!=="easy";
+  var threatW=diff==="expert"?2.6:diff==="hard"?2.0:1.0;
+  var threshold=thresholdFor(G.players.length,G.settings.version);
+  function keepVal(v){
+    if(diff==="easy")return v*0.3+(v===9?1.5:0);
+    var f=late?1.25:0.55;
+    if(diff==="hard")f=veryLate?2.2:late?1.6:0.75;
+    if(diff==="expert")f=veryLate?3.2:G.deck.length<=3?2.1:late?1.7:0.85;
+    return v*f+(v===9?(diff==="expert"?3:1.5):0);}
+  /* 依公開棄牌、自己手牌、守衛猜錯紀錄與已知資訊，推估某人手牌分布（不偷看） */
+  function distFor(t){
+    var known=useKnown?p.know[t.seatId]:undefined;
+    var d=[0,0,0,0,0,0,0,0,0,0];
+    if(known!==undefined){d[known]=1;return d;}
+    var nots=useCounts?(p.notKnow[t.seatId]||[]):[];
+    var tot=0;
+    for(var v=0;v<=9;v++){
+      d[v]=(useCounts?Math.max(0,remain[v]):cardCount(v,verOf(G)));
+      if(nots.indexOf(v)>=0)d[v]=0;
+      tot+=d[v];}
+    if(!tot){for(var w=0;w<=9;w++)d[w]=1/10;return d;}
+    for(var u=0;u<=9;u++)d[u]/=tot;
+    return d;}
+  function threat(t){
+    var th=t.tokens*threatW;
+    if(diff==="expert"&&t.tokens>=threshold-1)th+=7; /* 領先者快贏，先處理 */
+    else if(diff==="hard"&&t.tokens>=threshold-1)th+=4;
+    return th;}
   var best=null,bestScore=-1e9;
   p.hand.forEach(function(card,idx){
     if(forcedCountess(p.hand)&&card!==8)return;
@@ -727,8 +785,8 @@ function botChoose(G,p){
     else options.push({target:null});
     options.forEach(function(opt){
       var t=opt.target,guess=null;
-      var score=keepVal(rem)-keepVal(card)*0.25+Math.random()*1.4;
-      var known=t?p.know[t.seatId]:undefined;
+      var score=keepVal(rem)-keepVal(card)*0.25+Math.random()*noise;
+      var known=(t&&useKnown)?p.know[t.seatId]:undefined;
       if(card===9)score-=100;
       else if(card===0){
         score+=4;
@@ -738,34 +796,43 @@ function botChoose(G,p){
         if(p.discard.indexOf(0)>=0)score-=1;
       }
       else if(card===8)score+=1.2;
-      else if(card===4)score+=3+rem*0.45;
+      else if(card===4)score+=3+rem*(diff==="expert"?0.85:diff==="hard"?0.65:0.45);
       else if(card===6)score+=3+Math.max(0,5-rem)*0.8-(late?1.5:0);
       else if(!t)score-=2; /* 指定型無對象，效果落空但保留手牌 */
       else if(card===1){
         if(known!==undefined&&known!==1){guess=known;score+=55;}
         else if(known===1){guess=2;score-=6;}
-        else{
-          var nots=p.notKnow[t.seatId]||[],bg=2,bc=-1;
+        else if(diff==="easy"){
+          var pool=VERSIONS[verOf(G)].cards.filter(function(v){return v!==1;});
+          guess=pool[Math.floor(Math.random()*pool.length)];
+        }else{
+          var d1=distFor(t),bg=2,bp=-1;
           for(var v=0;v<=9;v++){
-            if(v===1||cardCount(v,verOf(G))===0||nots.indexOf(v)>=0)continue;
-            if(remain[v]>bc){bc=remain[v];bg=v;}}
+            if(v===1||cardCount(v,verOf(G))===0)continue;
+            if(d1[v]>bp){bp=d1[v];bg=v;}}
           guess=bg;
-          score+=(Math.max(0,bc)/unknownTotal)*26-1.5+t.tokens*1.6;
+          score+=bp*(diff==="expert"?34:diff==="hard"?30:26)-1.5+threat(t)*1.6;
         }
       }
       else if(card===2){
-        score+=(known===undefined?4.5:0.5)+t.tokens*0.8;
+        score+=(known===undefined?4.5:0.5)+threat(t)*0.8;
+        if(diff==="expert"&&known===undefined&&G.deck.length>2)score+=2;
       }
       else if(card===3){
         if(known!==undefined){
           if(known<rem)score+=45;
           else if(known>rem)score-=45;
           else score-=2;
+        }else if(diff==="hard"||diff==="expert"){
+          var d3=distFor(t),pWin=0,pLose=0;
+          for(var v3=0;v3<=9;v3++){
+            if(v3<rem)pWin+=d3[v3];else if(v3>rem)pLose+=d3[v3];}
+          score+=(pWin-pLose)*(diff==="expert"?42:34)+threat(t)*0.7;
         }else{
           if(rem>=7)score+=8;
           else if(rem>=5)score+=3;
           else if(rem<=3)score-=9;
-          score+=t.tokens*0.7;
+          score+=threat(t)*0.7;
         }
       }
       else if(card===5){
@@ -777,11 +844,21 @@ function botChoose(G,p){
         }else if(known===9)score+=60;
         else if(known!==undefined&&known>=7)score+=15;
         else if(known!==undefined&&known<=2)score-=5;
-        else score+=1+t.tokens*1.2;
+        else if(diff==="hard"||diff==="expert"){
+          var d5=distFor(t),exp5=0;
+          for(var v5=0;v5<=9;v5++)exp5+=v5*d5[v5];
+          score+=d5[9]*(diff==="expert"?58:48)+Math.max(0,exp5-4)*1.6-1+threat(t)*1.2;
+        }
+        else score+=1+threat(t)*1.2;
       }
       else if(card===7){
         if(known!==undefined)score+=(known-rem)*2.2;
-        else score+=(rem<=3?7:rem>=7?-11:0)+t.tokens*0.8;
+        else if(diff==="hard"||diff==="expert"){
+          var d7=distFor(t),exp7=0;
+          for(var v7=0;v7<=9;v7++)exp7+=v7*d7[v7];
+          score+=(exp7-rem)*(diff==="expert"?3.0:2.4)+threat(t)*0.8;
+        }
+        else score+=(rem<=3?7:rem>=7?-11:0)+threat(t)*0.8;
       }
       if(score>bestScore){bestScore=score;
         best={idx:idx,targetId:t?t.seatId:null,guess:guess};}
@@ -789,13 +866,20 @@ function botChoose(G,p){
   });
   return best||{idx:0,targetId:null,guess:null};}
 function botChancellor(G,p){
-  var cards=G.pending.cards,bestIdx=0;
-  cards.forEach(function(c,i){
-    var cur=cards[bestIdx];
-    var score=c+(c===9?1:0),curScore=cur+(cur===9?1:0);
-    if(score>curScore)bestIdx=i;});
+  var diff=diffOf(G),cards=G.pending.cards,bestIdx=0;
+  if(diff==="easy"){
+    bestIdx=Math.floor(Math.random()*cards.length);
+  }else{
+    cards.forEach(function(c,i){
+      var cur=cards[bestIdx];
+      var score=c+(c===9?1:0),curScore=cur+(cur===9?1:0);
+      if(score>curScore)bestIdx=i;});
+  }
   var rest=cards.map(function(_,i){return i;}).filter(function(i){return i!==bestIdx;});
-  rest.sort(function(a,b){return cards[b]-cards[a];}); /* 大的先抽到 */
+  if(diff==="hard"||diff==="expert")
+    rest.sort(function(a,b){return cards[a]-cards[b];}); /* 小的先被抽走，不送高牌給下家 */
+  else
+    rest.sort(function(a,b){return cards[b]-cards[a];});
   return {keepIdx:bestIdx,order:rest};}
 function scheduleBots(){
   var G=host;if(!G)return;
@@ -916,6 +1000,12 @@ function versionSegHTML(current,onclickFn,disableClassic){
       ' onclick="'+onclickFn+'(\'classic\')">經典版<br><span class="small">2～4 人・16 張</span></button>'+
     '<button type="button" class="'+(current==="2019"?"on":"")+'" '+
       'onclick="'+onclickFn+'(\'2019\')">2019 六人新版<br><span class="small">2～6 人・21 張</span></button></div>';}
+function difficultySegHTML(current,onclickFn){
+  return '<div class="seg" role="group" aria-label="機器人難度">'+
+    ["easy","medium","hard","expert"].map(function(d){
+      return '<button type="button" class="'+(diffOf(current)===d?"on":"")+'" '+
+        'onclick="'+onclickFn+'(\''+d+'\')">'+DIFFS[d].label+'</button>';}).join("")+'</div>'+
+    '<p class="note" style="margin-top:6px">'+DIFFS[diffOf(current)].desc+'（全房共用，含斷線託管；機器人不偷看他人手牌）</p>';}
 function cardTableHTML(ver){
   ver=verOf(ver);
   var html='<table class="cardtable"><tr><th>數字</th><th>角色</th><th>張數</th><th>效果</th></tr>';
@@ -945,6 +1035,7 @@ function rulesHTML(ver){
   '<li><b>隱藏資訊：</b>手牌只給本人；祭司查看只給查看者；男爵比較只給雙方；底牌不給任何人（王子在牌庫空時抽底牌）'+
   (classic?"":"；大臣抽的牌與放回順序只給本人")+'。棄牌、淘汰、保護狀態、指示物、牌庫剩餘與卡牌計數表都是公開的。</li>'+
   '</ul>'+cardTableHTML(ver)+
+  '<li><b>機器人難度：</b>簡單多隨機出牌與猜測；中等會用已知資訊與基本計數；困難記公開棄牌計數、守衛依剩餘機率猜並保護高牌；專家完整記牌推理他人可能手牌、挑最佳出牌與目標。機器人不偷看他人手牌。</li>'+
   '<p class="note">女伯爵強制規則：手牌同時有女伯爵與國王或王子，必須打出女伯爵'+
   (classic?"":"（大臣不觸發）")+'。棄掉公主立即淘汰——包括被王子指定棄牌時。</p></details>';}
 function renderHome(){
@@ -957,6 +1048,7 @@ function renderHome(){
     '<label class="fld" for="nameInput">你的名字</label>'+
     '<input type="text" id="nameInput" maxlength="12" placeholder="例如：阿銘" value="'+esc(h.name)+'">'+
     '<label class="fld">遊戲版本</label>'+versionSegHTML(verOf(h.version),"uiHomeVersion",false)+
+    '<label class="fld">機器人難度</label>'+difficultySegHTML(h.difficulty,"uiHomeDifficulty")+
     '<label class="fld">總人數（2～'+maxP+' 人，不足由機器人補位）</label><div class="seg" role="group" aria-label="總人數">';
   for(var n=2;n<=maxP;n++)
     html+='<button type="button" class="'+(h.count===n?"on":"")+'" onclick="uiHomeCount('+n+')">'+n+' 人</button>';
@@ -994,11 +1086,12 @@ function uiHomeVersion(ver){
   var maxP=VERSIONS[client.home.version].maxPlayers;
   if(client.home.count>maxP)client.home.count=maxP;
   renderHome();}
+function uiHomeDifficulty(d){readName();client.home.difficulty=diffOf(d);renderHome();}
 function uiCreate(){
-  hostCreateRoom(readName(),{playerCount:client.home.count,botCount:0,version:client.home.version},false);}
+  hostCreateRoom(readName(),{playerCount:client.home.count,botCount:0,version:client.home.version,botDifficulty:client.home.difficulty},false);}
 function uiSolo(){
   var n=client.home.count;
-  hostCreateRoom(readName(),{playerCount:n,botCount:n-1,version:client.home.version},true);}
+  hostCreateRoom(readName(),{playerCount:n,botCount:n-1,version:client.home.version,botDifficulty:client.home.difficulty},true);}
 function uiJoin(){
   var el=document.getElementById("codeInput");
   var code=(el?el.value:"").trim().toUpperCase();
@@ -1025,7 +1118,8 @@ function actionbarHTML(v,title,instr,controls){
     "已連線房主・真人連線 "+online+"／"+humansN+" 人";
   return '<div class="actionbar"><div class="roomline"><span>房間碼</span>'+
     '<span class="roomcode">'+esc(client.code)+'</span><span>'+status+'</span>'+
-    '<span class="badge">'+VERSIONS[verOf(v)].label+'</span></div>'+
+    '<span class="badge">'+VERSIONS[verOf(v)].label+'</span>'+
+    '<span class="badge">機器人・'+diffLabel(v.settings)+'</span></div>'+
     '<div class="phase">'+title+'</div>'+
     (instr?'<div class="instr">'+instr+'</div>':"")+
     '<div class="controls">'+(controls||"")+
@@ -1047,7 +1141,7 @@ function renderLobby(){
   var instr=v.step==="settings"?
     (isHost?"設定版本、總人數與機器人補位，完成後按「下一步：全員準備」。目前真人 "+hs+" 人。":
       "等待房主設定版本、總人數與機器人補位…目前真人 "+hs+" 人。"):
-    VERSIONS[ver].label+"・"+s.playerCount+" 人（真人 "+slots+" 位＋機器人 "+s.botCount+" 位）。真人到齊並全員按下準備後，倒數 3 秒開局。";
+    VERSIONS[ver].label+"・機器人"+diffLabel(s)+"・"+s.playerCount+" 人（真人 "+slots+" 位＋機器人 "+s.botCount+" 位）。真人到齊並全員按下準備後，倒數 3 秒開局。";
   var html=actionbarHTML(v,title,instr,"");
   if(client.error)html+='<div class="err">'+esc(client.error)+'</div>';
   if(v.countdown!==null&&v.countdown!==undefined)
@@ -1058,6 +1152,7 @@ function renderLobby(){
     if(isHost){
       html+='<label class="fld">遊戲版本</label>'+versionSegHTML(ver,"uiSetVersion",hs>4)+
         (hs>4?'<p class="note">目前已有 '+hs+' 位真人，超過經典版 4 人上限，只能玩 2019 六人新版。</p>':"")+
+        '<label class="fld">機器人難度（全房共用）</label>'+difficultySegHTML(s.botDifficulty,"uiSetDifficulty")+
         '<label class="fld">總人數（2～'+maxP+' 人）</label><div class="seg" role="group" aria-label="總人數">';
       for(var n=2;n<=maxP;n++)
         html+='<button type="button" class="'+(s.playerCount===n?"on":"")+'" '+(n<hs?"disabled":"")+
@@ -1070,7 +1165,7 @@ function renderLobby(){
         '<button type="button" class="btn primary home-btn" onclick="uiStep(\'ready\')">下一步：全員準備</button>'+
         '<p class="note">改設定會重置全員準備狀態。把房間碼 '+esc(client.code)+' 給朋友，他們輸入名字與房間碼就能加入。</p>';
     }else{
-      html+='<p class="instr">房主設定：<b>'+VERSIONS[ver].label+'</b>，總人數 <b>'+s.playerCount+'</b> 人，機器人補位 <b>'+s.botCount+
+      html+='<p class="instr">房主設定：<b>'+VERSIONS[ver].label+'</b>，機器人難度 <b>'+diffLabel(s)+'</b>，總人數 <b>'+s.playerCount+'</b> 人，機器人補位 <b>'+s.botCount+
         '</b> 位，真人座位 <b>'+slots+'</b> 位（目前已加入 '+hs+' 人）。</p>'+
         '<p class="note">房主設定完成後會進入準備步驟，到時請按「我準備好了」。</p>';
     }
@@ -1091,7 +1186,7 @@ function renderLobby(){
     html+=playerRowHTML(v,p,v.step==="ready"?(p.isBot?"機器人・已準備":p.ready?"已準備":"尚未準備"):"已加入");});
   for(var i=0;i<s.botCount;i++)
     html+='<div class="player"><span class="dot" style="background:#90a4ae"></span>'+
-      '<span class="nm">機器人座位</span><span class="meta">開局時補位</span></div>';
+      '<span class="nm">機器人座位（'+diffLabel(s)+'）</span><span class="meta">開局時補位</span></div>';
   for(var j=hs;j<slots;j++)
     html+='<div class="player"><span class="dot" style="background:transparent"></span>'+
       '<span class="nm muted">等待真人加入…</span><span class="meta">房間碼 '+esc(client.code)+'</span></div>';
@@ -1099,6 +1194,7 @@ function renderLobby(){
   html+='<section class="card">'+rulesHTML(ver)+'</section>';
   document.getElementById("app").innerHTML=html;}
 function uiSetVersion(ver){sendAction({type:"settings",settings:{version:ver}});}
+function uiSetDifficulty(d){sendAction({type:"settings",settings:{botDifficulty:d}});}
 function uiSetCount(n){sendAction({type:"settings",settings:{playerCount:n}});}
 function uiBotStep(d){
   var v=client.view;if(!v)return;
@@ -1122,7 +1218,7 @@ function pcardHTML(v,p){
   var html='<div class="pcard'+(me?" me":"")+(turn?" turn":"")+(!p.alive&&v.phase==="play"?" out":"")+'">'+
     '<div class="head"><span class="dot" style="background:'+p.color+'"></span>'+
     '<span class="nm">'+esc(p.name)+'</span>'+
-    (me?'<span class="badge">你</span>':"")+(p.isBot?'<span class="badge">機器人</span>':"")+
+    (me?'<span class="badge">你</span>':"")+(p.isBot?'<span class="badge">機器人・'+diffLabel(v.settings)+'</span>':"")+
     (turn?'<span class="badge turnb">出牌中</span>':"")+
     (v.phase==="play"&&!p.alive?'<span class="badge warn">已淘汰</span>':"")+
     (v.phase==="play"&&p.alive&&p.protected?'<span class="badge prot">侍女保護中</span>':"")+
@@ -1377,7 +1473,7 @@ function renderGame(){
       var roundWin=s2&&s2.winners.indexOf(p.seatId)>=0;
       html+='<div class="result-row'+(win||roundWin?" win":"")+'"><b>'+esc(p.name)+'</b>'+
         (p.seatId===v.mySeatId?'<span class="badge">你</span>':"")+
-        (p.isBot?'<span class="badge">機器人</span>':"")+
+        (p.isBot?'<span class="badge">機器人・'+diffLabel(v.settings)+'</span>':"")+
         (win?'<span class="badge turnb">整場獲勝</span>':"")+
         (roundWin?'<span class="badge turnb">本回合贏家</span>':"")+
         (s2&&s2.spyWinner===p.seatId?'<span class="badge">間諜獎勵</span>':"")+
