@@ -306,6 +306,10 @@ button.bigcard.sel{border-color:#c2436b;box-shadow:0 0 0 3.5px #c2436b,0 8px 20p
 .countcell .cmid{min-width:0;flex:1 1 auto}
 .countcell .cn{white-space:nowrap;font-size:.95rem;line-height:1.3}
 .countcell .cm{margin-top:1px}
+.countcell .cskill{display:block;margin-top:3px;color:var(--muted);font-size:.72rem;
+  line-height:1.45;overflow-wrap:anywhere}
+.countcell.zero{opacity:.62}
+.countcell.zero .cskill{color:#5f4a55}
 .countcell .cleft{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.65rem;line-height:1}
 .chronicle .recent{line-height:1.7;font-size:.92rem}
 .chronicle .recent div{padding:5px 0;border-bottom:1px dashed var(--line)}
@@ -338,7 +342,13 @@ button.bigcard.sel{border-color:#c2436b;box-shadow:0 0 0 3.5px #c2436b,0 8px 20p
   .pick .hand .bigcard .art{min-height:56px}.pick .hand .bigcard .art svg{width:38px;height:38px}
   .pick .hand .bigcard .eff{font-size:.7rem;padding:5px 6px}
   .pick .hand .bigcard .cnt{display:none}
-  .countcell .cleft{font-size:1.45rem}
+  .countcell{gap:6px;padding:7px 8px}
+  .countcell .cicon{width:34px;height:34px}
+  .countcell .cicon svg{width:22px;height:22px}
+  .countcell .cn{font-size:.88rem}
+  .countcell .cm{font-size:.72rem}
+  .countcell .cskill{font-size:.68rem;line-height:1.4}
+  .countcell .cleft{font-size:1.35rem}
 }
 </style>
 </head>
@@ -367,6 +377,19 @@ var CARDS=[
  {name:"國王",count:1,eff:"與一名其他玩家交換手牌。",color:"linear-gradient(165deg,#bc6c25,#7f4f24)"},
  {name:"女伯爵",count:1,eff:"打出時無效果。但手牌同時有女伯爵與國王或王子時，必須打出女伯爵。",color:"linear-gradient(165deg,#8338ec,#5a189a)"},
  {name:"公主",count:1,eff:"棄掉公主，你立即淘汰。留到最後數字最大！",color:"linear-gradient(165deg,#ff5d8f,#c9184a)"}
+];
+/* 計數表用的簡短技能（依內部牌 id；經典版顯示數字不同、技能相同） */
+var COUNT_SKILLS=[
+ "回合結束時，唯一打出間諜且未出局者額外得1鍾情",
+ "指定一人猜手牌（不可猜守衛），猜中使其出局",
+ "查看一名其他玩家的手牌",
+ "與一人比手牌，小者出局",
+ "直到下回合開始，免疫其他牌效果",
+ "指定任一人（含自己）棄手牌並補1張，棄公主出局",
+ "抽2張，3張選1保留，其餘放回牌庫底",
+ "與一名其他玩家交換手牌",
+ "與國王或王子同時在手時，必須打出此牌",
+ "打出或棄掉公主，立即出局"
 ];
 var BOT_NAMES=["玫瑰","夜鶯","阿澈","小葵","雲雀","子衿","晚晴","青鳥","慕白","疏影"];
 var COLORS=["#c2436b","#3a6ea5","#2a9d8f","#bc6c25","#8338ec","#606c38"];
@@ -1510,7 +1533,8 @@ function countHTML(v){
     html+='<div class="countcell'+(left<=0?" zero":"")+'">'+
       '<span class="cicon" style="background:'+c.color+'">'+iconSVG(val,27)+'</span>'+
       '<span class="cmid"><span class="cn">'+dispVal(val,ver)+' '+c.name+'</span>'+
-      '<span class="cm" style="display:block">共 '+total+' 張</span></span>'+
+      '<span class="cm" style="display:block">共 '+total+' 張</span>'+
+      '<span class="cskill">'+COUNT_SKILLS[val]+'</span></span>'+
       '<span class="cleft">'+left+'</span></div>';});
   html+='</div><p class="note">包含手牌、暗置底牌和牌庫；秘密查看不扣除。公開棄牌與公開移出已扣除。</p></section>';
   return html;}
