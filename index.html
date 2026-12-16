@@ -191,6 +191,155 @@ color:#fff;background:linear-gradient(150deg,#c2436b,#7a1f3d);border:4px solid #
 padding:18px 34px;box-shadow:0 14px 44px rgba(0,0,0,.4);text-align:center;letter-spacing:.06em}
 #splash.show .txt{animation:pop .5s ease}
 @media(prefers-reduced-motion:reduce){#splash.show .txt{animation:none}}
+
+/* ===== 對局畫面：淡色宮廷玫瑰花園（原創 CSS/SVG） ===== */
+.wrap{max-width:1240px}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:14px;align-items:start;margin-top:14px}
+.game-main{min-width:0}.game-side{min-width:0;display:flex;flex-direction:column;gap:14px}
+.game-side .card{margin-top:0}
+.scene{position:relative;overflow:hidden;border-radius:20px;border:1px solid #e6c9b8;
+  box-shadow:var(--shadow);color:#3d1424;padding:18px 16px 20px;
+  background:
+   radial-gradient(circle at 0% 0%,rgba(217,106,133,.30),transparent 190px),
+   radial-gradient(circle at 100% 0%,rgba(229,152,155,.32),transparent 190px),
+   radial-gradient(circle at 0% 100%,rgba(194,67,107,.26),transparent 210px),
+   radial-gradient(circle at 100% 100%,rgba(217,106,133,.28),transparent 210px),
+   linear-gradient(180deg,#fdf3ec 0%,#fbe9e4 42%,#f7e3da 78%,#f3d9cf 100%)}
+.scene-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene-in{position:relative;z-index:2}
+.opponents{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px}
+.seat{width:138px;text-align:center;padding:6px 2px 4px;border-radius:16px}
+.seat .seat-top{display:flex;align-items:flex-start;justify-content:center;gap:7px;min-height:78px}
+.seat.out{opacity:.55;filter:grayscale(.75)}
+.seat .sname{font-weight:900;font-size:.98rem;line-height:1.3;margin-top:3px;
+  text-shadow:0 1px 0 rgba(255,255,255,.75);word-break:break-word}
+.seat .slove{white-space:nowrap;font-size:.8rem;color:#7d4258;font-weight:700}
+.seat .slove .h{color:#c2436b}
+.seat .smeta{font-size:.74rem;color:#8a5a6d;font-weight:700;line-height:1.45}
+.seat .chips{justify-content:center;margin-top:4px}
+.seat .chip{padding:1px 7px;font-size:.74rem;min-height:21px;background:rgba(255,252,248,.92)}
+.seat .chip .v{width:16px;height:16px;font-size:.68rem}
+.seat .know{font-size:.76rem;padding:4px 7px;margin-top:5px;background:rgba(255,250,251,.94)}
+.avatar{width:62px;height:62px;border-radius:50%;flex:0 0 auto;position:relative;
+  border:3px solid #fff8f2;box-shadow:0 3px 10px rgba(92,21,48,.28);
+  display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
+.avatar svg{width:46px;height:46px}
+.seat.turn .avatar{border-color:#e9c46a;box-shadow:0 0 0 3.5px #c2436b,0 4px 14px rgba(92,21,48,.35)}
+.seat .turntag{display:inline-block;background:#c2436b;color:#fff;border-radius:999px;
+  font-size:.72rem;font-weight:900;padding:1px 9px;margin-top:2px}
+.seat .prottag{display:inline-block;background:#e3f2e4;color:#1e5c24;border:1px solid #9ccc9f;
+  border-radius:999px;font-size:.72rem;font-weight:900;padding:1px 8px;margin-top:2px}
+.seat .outtag{display:inline-block;background:#5a4a52;color:#fff;border-radius:999px;
+  font-size:.72rem;font-weight:900;padding:1px 9px;margin-top:2px}
+/* 深紅金邊信封牌背（原創） */
+.cback{display:inline-block;vertical-align:top;width:54px;height:76px;border-radius:8px;flex:0 0 auto;position:relative;
+  border:2px solid #c9a24b;box-shadow:0 4px 12px rgba(70,8,28,.4),inset 0 0 0 3px #5c1530,inset 0 0 0 4.5px rgba(233,196,106,.85);
+  background:
+   radial-gradient(circle at 50% 50%,rgba(233,196,106,.22) 0 26%,transparent 27%),
+   repeating-linear-gradient(45deg,rgba(233,196,106,.13) 0 2px,transparent 2px 9px),
+   repeating-linear-gradient(-45deg,rgba(233,196,106,.13) 0 2px,transparent 2px 9px),
+   linear-gradient(160deg,#7a1f3d,#4a0f26 70%)}
+.cback svg{position:absolute;inset:0;margin:auto;width:34px;height:34px}
+.cback.big{width:82px;height:116px;border-radius:10px}
+.cback.big svg{width:50px;height:50px}
+.cback.empty{opacity:.45;filter:grayscale(.6)}
+.cback.faded{opacity:.65}
+/* 中央牌桌 */
+.center-table{display:flex;justify-content:center;align-items:flex-start;gap:26px;margin:14px 0 4px;flex-wrap:wrap}
+.deckbox,.curbox{text-align:center;width:104px}
+.deckbox .dlab,.curbox .dlab{font-weight:900;font-size:.88rem;margin-top:6px;color:#5c2a3d;
+  text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.curbox .slot{width:82px;height:116px;margin:0 auto;border-radius:10px;
+  border:2px dashed rgba(160,90,60,.65);background:rgba(255,252,246,.55);
+  display:flex;align-items:center;justify-content:center;color:#9a6a55;font-weight:700;
+  font-size:.86rem;padding:6px}
+.miniface{width:82px;height:116px;margin:0 auto;border-radius:10px;color:#fff;text-align:left;
+  border:2px solid #e9c46a;box-shadow:0 5px 16px rgba(70,8,28,.4);padding:7px 8px;
+  display:flex;flex-direction:column}
+.miniface .mv{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.3rem;line-height:1.1}
+.miniface .mn{font-family:"Noto Serif TC",serif;font-weight:900;font-size:.95rem}
+.miniface .micon{align-self:center;margin-top:auto;color:rgba(255,255,255,.95)}
+.publicline{text-align:center;font-weight:800;font-size:1rem;color:#4a1e30;margin:10px 4px 2px;
+  text-shadow:0 1px 0 rgba(255,255,255,.85);line-height:1.6}
+.publicline .sub{display:block;font-size:.83rem;color:#8a5a6d;font-weight:700}
+.scene-event{max-width:640px;margin:12px auto 0}
+.scene-event .event{margin-top:0;background:rgba(255,250,246,.94)}
+.scene-event .event.elim{background:rgba(253,236,234,.96)}
+.scene-event .event.win{background:rgba(243,227,179,.96)}
+/* 自己 */
+.me-zone{text-align:center;margin-top:16px}
+.me-zone .avatar{width:74px;height:74px;margin:0 auto;border-width:3.5px}
+.me-zone .avatar svg{width:56px;height:56px}
+.me-zone.turn .avatar{border-color:#e9c46a;box-shadow:0 0 0 4px #c2436b,0 5px 16px rgba(92,21,48,.4)}
+.me-zone .sname{font-weight:900;font-size:1.08rem;margin-top:5px;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.me-zone .slove{font-size:.88rem;color:#7d4258;font-weight:700}
+.me-zone .slove .h{color:#c2436b}
+.me-zone .smeta{font-size:.78rem;color:#8a5a6d;font-weight:700}
+.hand{justify-content:center}
+.scene .privnote{max-width:560px;margin:12px auto 0;background:rgba(255,250,251,.95);text-align:left}
+.scene .pick{max-width:680px;margin:14px auto 0;background:rgba(255,248,232,.96);text-align:left}
+.scene .note{color:#7d5566;text-align:center}
+/* 手牌大卡：白卡＋插圖區＋效果框 */
+.bigcard{width:170px;min-height:242px;background:#fffaf4;color:#3d1424;
+  border:2px solid #d9b48f;box-shadow:0 6px 18px rgba(92,21,48,.28);padding:10px 10px 9px}
+.bigcard .top{gap:7px}
+.bigcard .val{width:34px;height:34px;background:#5c1530;color:#ffe9b8;font-size:1.22rem}
+.bigcard .cname{font-size:1.22rem;color:#3d1424}
+.bigcard .cnt{color:#9a6a55;top:12px}
+.bigcard .art{margin:8px 0 0;border-radius:10px;min-height:96px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.96);
+  border:1px solid rgba(92,21,48,.25)}
+.bigcard .art svg{width:66px;height:66px;position:relative;z-index:2}
+.bigcard .art .rose{position:absolute;border-radius:50%;opacity:.5;z-index:1}
+.bigcard .eff{background:#fdf1e7;color:#4a2a38;border:1px solid #ecd9c4;margin-top:8px;font-size:.8rem}
+.bigcard .forcetag{color:#b71c1c}
+button.bigcard:hover{border-color:#c2436b}
+button.bigcard.sel{border-color:#c2436b;box-shadow:0 0 0 3.5px #c2436b,0 8px 20px rgba(92,21,48,.4)}
+.pick .hand .bigcard{width:158px;min-height:226px}
+/* 右欄：尚未公開的牌 */
+.countgrid{grid-template-columns:1fr 1fr;gap:8px}
+.countcell{display:flex;align-items:center;gap:9px;text-align:left;padding:8px 10px;
+  background:var(--panel);border-radius:13px}
+.countcell .cicon{width:42px;height:42px;border-radius:50%;flex:0 0 auto;color:#fff;
+  display:flex;align-items:center;justify-content:center;border:2px solid var(--line)}
+.countcell .cicon svg{width:27px;height:27px}
+.countcell .cmid{min-width:0;flex:1 1 auto}
+.countcell .cn{white-space:nowrap;font-size:.95rem;line-height:1.3}
+.countcell .cm{margin-top:1px}
+.countcell .cleft{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.65rem;line-height:1}
+.chronicle .recent{line-height:1.7;font-size:.92rem}
+.chronicle .recent div{padding:5px 0;border-bottom:1px dashed var(--line)}
+.chronicle .lastev{font-weight:900;background:var(--soft);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;line-height:1.65;margin-bottom:8px}
+.chronicle .fullbtn{width:100%;margin-top:12px}
+.chronicle .fulllog{margin-top:12px}
+.chronicle .brief{border:1.5px dashed var(--rose);background:var(--soft);border-radius:12px;
+  padding:10px 12px;line-height:1.7;font-size:.9rem;font-weight:700;margin-bottom:10px}
+@media(max-width:900px){
+  .game-layout{grid-template-columns:1fr}
+  .game-side{flex-direction:column}
+}
+@media(max-width:560px){
+  .scene{padding:14px 8px 16px}
+  .opponents{gap:8px 4px}.seat{width:calc(33.333% - 4px);min-width:0}.seat .slove{font-size:.72rem}.curbox .slot{white-space:nowrap;font-size:.8rem}
+  .seat .seat-top{min-height:66px;gap:4px}
+  .avatar{width:50px;height:50px}.avatar svg{width:37px;height:37px}
+  .cback{width:42px;height:60px}.cback svg{width:26px;height:26px}
+  .cback.big{width:70px;height:100px}
+  .curbox .slot,.miniface{width:70px;height:100px}
+  .deckbox,.curbox{width:88px}
+  .center-table{gap:16px}
+  .bigcard{width:calc(50% - 7px);min-height:224px}
+  .bigcard .art{min-height:78px}.bigcard .art svg{width:52px;height:52px}
+  .bigcard .eff{font-size:.76rem}
+  .pick .hand .bigcard{width:calc(33.333% - 9px);min-height:200px;padding:8px 7px}
+  .pick .hand .bigcard .cname{font-size:.98rem}
+  .pick .hand .bigcard .val{width:27px;height:27px;font-size:1rem}
+  .pick .hand .bigcard .art{min-height:56px}.pick .hand .bigcard .art svg{width:38px;height:38px}
+  .pick .hand .bigcard .eff{font-size:.7rem;padding:5px 6px}
+  .pick .hand .bigcard .cnt{display:none}
+  .countcell .cleft{font-size:1.45rem}
+}
 </style>
 </head>
 <body>
@@ -270,7 +419,7 @@ function cardLabel(v,ver){return dispVal(v,ver)+" 號・"+CARDS[v].name;}
 var client={mode:null,myName:"",code:"",peer:null,hostConn:null,conns:{},mySeatId:null,
   view:null,error:"",joining:false,solo:false,seenEventId:0,
   home:{count:4,name:"",code:"",version:"2019",difficulty:"medium"},
-  ui:{selIdx:null,targetId:null,guess:null,keepIdx:null,order:[],turnKey:""}};
+  ui:{selIdx:null,targetId:null,guess:null,keepIdx:null,order:[],turnKey:"",showLog:false}};
 var host=null,botTimer=null,countdownTimer=null,botToken=0,eventSeq=0,noticeSeq=0,splashTimer=null;
 function log(G,msg){G.log.unshift(msg);if(G.log.length>110)G.log.length=110;}
 function playerById(G,id){for(var i=0;i<G.players.length;i++)if(G.players[i].seatId===id)return G.players[i];return null;}
@@ -284,7 +433,7 @@ function alivePlayers(G){return G.players.filter(function(p){return p.alive;});}
 function newHostState(settings){
   return {phase:"lobby",step:"settings",settings:settings,players:[],
     round:0,deck:[],setAside:null,removedOpen:[],turnIdx:0,turnCount:0,
-    pending:null,roundSummary:null,winners:null,lastWinnerSeatId:null,
+    pending:null,roundSummary:null,winners:null,lastWinnerSeatId:null,lastPlayed:null,
     lastEvent:null,countdown:null,log:[]};}
 function makePlayer(seatId,name,isBot){
   return {seatId:seatId,name:name,isBot:!!isBot,connected:!isBot,ready:!!isBot,
@@ -364,7 +513,7 @@ function viewFor(seatId){
     round:G.round,threshold:thresholdFor(G.settings.playerCount,G.settings.version),
     deckCount:G.deck.length,removedOpen:G.removedOpen.slice(),
     turnSeatId:(G.phase==="play"&&cur)?cur.seatId:null,turnCount:G.turnCount,
-    pendingSeatId:G.pending?G.pending.seatId:null,
+    pendingSeatId:G.pending?G.pending.seatId:null,lastPlayed:G.lastPlayed,
     roundSummary:G.roundSummary,winners:G.winners,
     lastEvent:G.lastEvent,countdown:G.countdown,log:G.log,
     mySeatId:seatId,myHand:me?me.hand.slice():[],
@@ -413,7 +562,7 @@ function buildDeck(){
   return shuffle(d);}
 function startRound(firstIdx){
   var G=host;botToken++;
-  G.round++;G.deck=buildDeck();G.pending=null;G.roundSummary=null;G.turnCount=0;
+  G.round++;G.deck=buildDeck();G.pending=null;G.roundSummary=null;G.turnCount=0;G.lastPlayed=null;
   G.players.forEach(function(p){
     p.hand=[G.deck.pop()];p.discard=[];p.alive=true;p.protected=false;
     p.know={};p.notKnow={};p.notice=null;});
@@ -472,6 +621,7 @@ function doPlay(seatId,idx,targetId,guess){
   /* 打出：移到面前棄牌列 */
   p.hand.splice(idx,1);
   p.discard.push(card);
+  G.lastPlayed={seatId:p.seatId,card:card};
   /* 他人對 p 的已知手牌：打出的不是已知那張，剩下的就是已知那張；是則未知 */
   G.players.forEach(function(q){
     if(q.seatId!==p.seatId&&q.know[p.seatId]!==undefined&&q.know[p.seatId]===card)
@@ -678,7 +828,7 @@ function backToLobby(){
   cancelCountdown();
   G.players=G.players.filter(function(p){return !p.isBot;});
   G.phase="lobby";G.step="settings";G.winners=null;G.lastEvent=null;
-  G.pending=null;G.roundSummary=null;
+  G.pending=null;G.roundSummary=null;G.lastPlayed=null;
   G.players.forEach(function(p){p.ready=false;p.hand=[];p.discard=[];p.tokens=0;
     p.alive=true;p.protected=false;p.notice=null;});
   log(G,"回到準備室。");broadcast();}
@@ -935,7 +1085,7 @@ function leaveToHome(keepError){
   client.mode=null;client.peer=null;client.hostConn=null;client.conns={};
   client.view=null;client.mySeatId=null;client.joining=false;client.solo=false;host=null;
   client.ui.selIdx=null;client.ui.targetId=null;client.ui.guess=null;
-  client.ui.keepIdx=null;client.ui.order=[];client.ui.turnKey="";
+  client.ui.keepIdx=null;client.ui.order=[];client.ui.turnKey="";client.ui.showLog=false;
   botToken++;
   if(botTimer){clearTimeout(botTimer);botTimer=null;}
   cancelCountdown();
@@ -1236,58 +1386,169 @@ function pcardHTML(v,p){
     html+='<div class="know">你已知他的手牌：'+cardLabel(known)+'</div>';
   html+='</div>';
   return html;}
-function tableHTML(v){
-  var html='<section class="card" style="padding:0;overflow:hidden"><div class="table"><div class="trow">'+
-    '<span class="cardback">情書<br>牌庫</span>'+
-    '<span class="deckchip">'+VERSIONS[verOf(v)].label+'</span>'+
-    '<span class="deckchip">第 '+v.round+' 回合</span>'+
-    '<span class="deckchip">牌庫剩 '+v.deckCount+' 張</span>'+
-    '<span class="deckchip">底牌：蓋著 1 張移出</span>'+
-    '<span class="deckchip">目標：先集滿 '+v.threshold+' 個鍾情 ♥</span>';
+
+/* 原創頭像：玩家色圓底＋人物剪影，依座位換小配件 */
+function avatarHTML(p,idx){
+  var acc=[
+   '<path d="M17 13 L20 7 L24 11 L28 7 L31 13 Z" fill="#e9c46a"/>',
+   '<circle cx="33" cy="14" r="4.4" fill="#ff8fab"/><circle cx="33" cy="14" r="1.8" fill="#c9184a"/>',
+   '<path d="M15 15 Q24 9 33 15 Q32 21 24 22 Q16 21 15 15Z" fill="#2b2d42"/>',
+   '<path d="M31 6 Q38 12 34 19 Q29 14 31 6Z" fill="#a7c957"/>',
+   '<circle cx="15" cy="13" r="3.6" fill="#ffd166"/>',
+   '<path d="M14 12 Q24 5 34 12 L34 15 Q24 10 14 15Z" fill="#f1fa8c"/>'
+  ][idx%6];
+  return '<span class="avatar" style="background:linear-gradient(160deg,'+p.color+','+p.color+'cc)" aria-hidden="true">'+
+   '<svg viewBox="0 0 48 48">'+acc+
+   '<circle cx="24" cy="20" r="8" fill="#ffe5d9"/>'+
+   '<path d="M17.5 17 Q24 10.5 30.5 17 Q30 12.5 24 12 Q18 12.5 17.5 17Z" fill="#5c3a2e"/>'+
+   '<circle cx="21" cy="20.5" r="1.15" fill="#3d1424"/><circle cx="27" cy="20.5" r="1.15" fill="#3d1424"/>'+
+   '<path d="M21.5 24.5 Q24 26.2 26.5 24.5" fill="none" stroke="#b56576" stroke-width="1.6" stroke-linecap="round"/>'+
+   '<circle cx="18.6" cy="23.4" r="1.7" fill="#ffb3c1" opacity=".8"/><circle cx="29.4" cy="23.4" r="1.7" fill="#ffb3c1" opacity=".8"/>'+
+   '<path d="M9 48 Q11 34 24 33 Q37 34 39 48Z" fill="rgba(255,248,240,.92)"/>'+
+   '<path d="M24 34 L20 40 L24 44 L28 40Z" fill="#c2436b"/></svg></span>';}
+function cardbackHTML(cls){
+  return '<span class="cback '+(cls||"")+'" aria-hidden="true">'+
+   '<svg viewBox="0 0 48 48"><rect x="7" y="13" width="34" height="23" rx="3" fill="#fff5f0"/>'+
+   '<path d="M8 15 L24 27 L40 15" fill="none" stroke="#c9a6b4" stroke-width="2.2"/>'+
+   '<circle cx="24" cy="27" r="6" fill="#a4133c"/><circle cx="24" cy="27" r="4.4" fill="none" stroke="#e9c46a" stroke-width="1.4"/>'+
+   '<path d="M24 30.4 Q20.6 27.8 21.4 25.4 Q22 23.8 23.4 24.6 Q24 25 24 26 Q24 25 24.6 24.6 Q26 23.8 26.6 25.4 Q27.4 27.8 24 30.4Z" fill="#ffd9e3"/></svg></span>';}
+/* 原創淡背景：宮廷柱廊剪影＋玫瑰花叢角落（低對比，不搶文字） */
+function sceneBgHTML(){
+  function roses(cx,cy,flip){
+    var out='<g opacity=".55">';
+    var blobs=[[0,0,34,"#b7c9a8"],[38,-8,28,"#a9bf9a"],[-34,-6,26,"#c2d2b2"],[16,16,30,"#b7c9a8"],[-18,18,24,"#a9bf9a"]];
+    blobs.forEach(function(b){out+='<circle cx="'+(cx+flip*b[0])+'" cy="'+(cy+b[1])+'" r="'+b[2]+'" fill="'+b[3]+'"/>';});
+    var fl=[[0,-6,13,"#d96a85"],[36,4,10,"#e5989b"],[-32,6,11,"#c2436b"],[14,20,9,"#f2c6c2"],[-12,22,8,"#e5989b"],[48,-16,8,"#f2c6c2"]];
+    fl.forEach(function(f){
+      out+='<circle cx="'+(cx+flip*f[0])+'" cy="'+(cy+f[1])+'" r="'+f[2]+'" fill="'+f[3]+'"/>'+
+        '<circle cx="'+(cx+flip*f[0])+'" cy="'+(cy+f[1])+'" r="'+(f[2]*0.45)+'" fill="rgba(255,240,235,.75)"/>';});
+    return out+'</g>';}
+  var cols="";
+  [70,150,650,730].forEach(function(x){
+    cols+='<g opacity=".34" fill="#e8cfc0"><rect x="'+x+'" y="46" width="30" height="880" rx="6"/>'+
+      '<rect x="'+(x-7)+'" y="34" width="44" height="16" rx="4"/>'+
+      '<rect x="'+(x-7)+'" y="920" width="44" height="16" rx="4"/></g>';});
+  return '<svg class="scene-bg" viewBox="0 0 800 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+   '<defs><radialGradient id="scg" cx="50%" cy="38%" r="75%">'+
+   '<stop offset="0%" stop-color="#fff8f0" stop-opacity=".95"/>'+
+   '<stop offset="60%" stop-color="#fbe9e4" stop-opacity=".55"/>'+
+   '<stop offset="100%" stop-color="#f3d3c8" stop-opacity=".25"/></radialGradient></defs>'+
+   '<rect width="800" height="1080" fill="url(#scg)"/>'+
+   '<path d="M40 120 Q400 10 760 120" fill="none" stroke="#e3c3ac" stroke-width="10" opacity=".4"/>'+
+   '<path d="M110 130 Q400 44 690 130" fill="none" stroke="#ecd2bd" stroke-width="7" opacity=".45"/>'+cols+
+   '<ellipse cx="400" cy="920" rx="330" ry="86" fill="#f8e7dc" opacity=".8"/>'+
+   '<ellipse cx="400" cy="920" rx="240" ry="58" fill="none" stroke="#e3c3ac" stroke-width="3" opacity=".55"/>'+
+   '<ellipse cx="400" cy="920" rx="150" ry="34" fill="none" stroke="#ecd2bd" stroke-width="3" opacity=".6"/>'+
+   roses(58,66,1)+roses(742,66,-1)+roses(52,1010,1)+roses(748,1010,-1)+
+   '</svg>';}
+function loveLine(v,p){
+  var hearts="";
+  for(var i=0;i<v.threshold;i++)hearts+='<span class="h" style="opacity:'+(i<p.tokens?1:.28)+'">♥</span>';
+  return '<div class="slove">'+hearts+' 鍾情 '+p.tokens+'／'+v.threshold+'</div>';}
+function seatHTML(v,p,idx){
+  var turn=v.turnSeatId===p.seatId&&v.phase==="play";
+  var out=v.phase==="play"&&!p.alive;
+  var pending=v.pendingSeatId===p.seatId;
+  var showBack=v.phase==="play"&&p.alive&&(p.handCount>0||pending);
+  var html='<div class="seat'+(turn?" turn":"")+(out?" out":"")+'"><div class="seat-top">'+
+    avatarHTML(p,idx)+
+    (showBack?cardbackHTML(pending?"faded":""):"")+'</div>'+
+    '<div class="sname">'+esc(p.name)+'</div>'+loveLine(v,p);
+  if(turn)html+='<div><span class="turntag">'+(pending?"挑選中":"出牌中")+'</span></div>';
+  else if(out)html+='<div><span class="outtag">已淘汰</span></div>';
+  else if(v.phase==="play"&&p.protected)html+='<div><span class="prottag">侍女保護中</span></div>';
+  html+='<div class="smeta">'+(p.isBot?"機器人・"+diffLabel(v.settings):connHTML(p))+'</div>';
+  if(p.discard.length)
+    html+='<div class="chips" aria-label="面前棄牌">'+p.discard.map(chipHTML).join("")+'</div>';
+  if(p.handPublic&&p.handPublic.length)
+    html+='<div class="smeta">公開手牌</div><div class="chips">'+p.handPublic.map(chipHTML).join("")+'</div>';
+  var known=v.myKnowledge[p.seatId];
+  if(known!==undefined&&v.phase==="play"&&p.alive)
+    html+='<div class="know">你已知手牌：'+cardLabel(known)+'</div>';
+  return html+'</div>';}
+function centerTableHTML(v){
+  var lp=v.lastPlayed;
+  var cur;
+  if(lp&&v.phase!=="lobby"){
+    cur='<div class="miniface" style="background:'+CARDS[lp.card].color+'">'+
+      '<span class="mv">'+dispVal(lp.card,verOf(v))+'</span><span class="mn">'+CARDS[lp.card].name+'</span>'+
+      '<span class="micon">'+iconSVG(lp.card,40)+'</span></div>';
+  }else cur='<div class="slot">等待來信</div>';
+  var pub='暗置 1 張底牌';
   if(v.removedOpen.length)
-    html+='<span class="deckchip">2 人局公開移出：'+
-      v.removedOpen.map(function(c){return cardLabel(c);}).join("、")+'</span>';
-  html+='</div></div>';
+    pub+='・公開移出 '+v.removedOpen.map(function(c){return dispVal(c,verOf(v))+" 號"+CARDS[c].name;}).join("、");
+  return '<div class="center-table">'+
+   '<div class="deckbox">'+cardbackHTML("big"+(v.deckCount===0?" empty":""))+
+     '<div class="dlab">牌庫 '+v.deckCount+' 張</div></div>'+
+   '<div class="curbox">'+cur+'<div class="dlab">當前出牌'+
+     (lp?"・"+esc(playerName(v,lp.seatId)):"")+'</div></div></div>'+
+   '<div class="publicline">'+pub+
+   '<span class="sub">第 '+v.round+' 回合・'+VERSIONS[verOf(v)].label+'・先集滿 '+v.threshold+' 個鍾情 ♥ 獲勝</span></div>';}
+function tableHTML(v){
+  var html='<div class="scene">'+sceneBgHTML()+'<div class="scene-in">';
+  html+='<div class="opponents">';
+  v.players.forEach(function(p,i){if(p.seatId!==v.mySeatId)html+=seatHTML(v,p,i);});
+  html+='</div>';
+  html+=centerTableHTML(v);
   if(v.lastEvent){
     var isNew=v.lastEvent.id!==client.seenEventId;
-    html+='<div style="padding:0 16px 16px"><div class="event '+v.lastEvent.kind+(isNew?" pop":"")+'">'+
+    html+='<div class="scene-event"><div class="event '+v.lastEvent.kind+(isNew?" pop":"")+'">'+
       esc(v.lastEvent.text)+'</div></div>';
   }
-  html+='</section>';
-  return html;}
+  return html; /* 由 renderGame 補上自己區與收尾標籤 */
+}
 function countHTML(v){
+  /* 尚未公開＝總數 − 公開棄牌 − 公開移出；包含所有手牌、底牌與牌庫，秘密查看不扣除 */
   var seen=[0,0,0,0,0,0,0,0,0,0];
   v.players.forEach(function(p){p.discard.forEach(function(c){seen[c]++;});});
   v.removedOpen.forEach(function(c){seen[c]++;});
-  var mine=[0,0,0,0,0,0,0,0,0,0];
-  v.myHand.forEach(function(c){mine[c]++;});
-  if(v.myPending)v.myPending.cards.forEach(function(c){mine[c]++;});
   var ver=verOf(v);
-  var html='<section class="card"><h2>卡牌計數表（'+VERSIONS[ver].label+'・'+VERSIONS[ver].total+' 張）</h2>'+
-    '<p class="note" style="margin-top:0">「可能剩餘」＝總數 − 已公開（棄牌＋公開移出）− 你的手牌，包含他人手牌、牌庫與底牌。</p>'+
-    '<div class="countgrid">';
+  var html='<section class="card"><h2>尚未公開的牌</h2><div class="countgrid">';
   VERSIONS[ver].cards.forEach(function(val){
     var c=CARDS[val],total=cardCount(val,ver);
-    var left=total-seen[val]-mine[val];
-    html+='<div class="countcell'+(left<=0?" zero":"")+'"><div class="cv">'+dispVal(val,ver)+'</div>'+
-      '<div class="cn">'+c.name+'</div><div class="cm">共 '+total+' 張<br>已公開 '+seen[val]+
-      '<br><b>可能剩餘 '+Math.max(0,left)+'</b></div></div>';});
-  html+='</div></section>';
+    var left=Math.max(0,total-seen[val]);
+    html+='<div class="countcell'+(left<=0?" zero":"")+'">'+
+      '<span class="cicon" style="background:'+c.color+'">'+iconSVG(val,27)+'</span>'+
+      '<span class="cmid"><span class="cn">'+dispVal(val,ver)+' '+c.name+'</span>'+
+      '<span class="cm" style="display:block">共 '+total+' 張</span></span>'+
+      '<span class="cleft">'+left+'</span></div>';});
+  html+='</div><p class="note">包含手牌、暗置底牌和牌庫；秘密查看不扣除。公開棄牌與公開移出已扣除。</p></section>';
   return html;}
+function uiToggleLog(){client.ui.showLog=!client.ui.showLog;render();}
+function chronicleHTML(v){
+  var html='<section class="card chronicle"><h2>宮廷紀事</h2>';
+  if(v.lastEvent)html+='<div class="lastev">'+esc(v.lastEvent.text)+'</div>';
+  html+='<div class="recent">';
+  v.log.slice(0,5).forEach(function(line){html+='<div>'+esc(line)+'</div>';});
+  html+='</div><button type="button" class="btn fullbtn" onclick="uiToggleLog()">'+
+    (client.ui.showLog?"收起完整紀錄":"查看完整紀錄與私密簡報")+'</button>';
+  if(client.ui.showLog){
+    var knownIds=Object.keys(v.myKnowledge||{});
+    html+='<div class="fulllog"><div class="brief"><b>私密簡報（只有你看得到）</b><br>'+
+      (v.myNotice?esc(v.myNotice.text):"目前沒有私密訊息。")+
+      (knownIds.length?"<br>你已知手牌："+knownIds.map(function(id){
+        return esc(playerName(v,id))+" 是 "+cardLabel(v.myKnowledge[id]);}).join("；"):"")+
+      '</div><div class="log">';
+    v.log.forEach(function(line){html+='<div>'+esc(line)+'</div>';});
+    html+='</div></div>';
+  }
+  return html+'</section>';}
 function bigCardHTML(v,c,idx,opts){
   opts=opts||{};
   var ver=verOf(v);
   var inner='<span class="cnt">共 '+cardCount(c,ver)+' 張</span>'+
     '<div class="top"><span class="val">'+dispVal(c,ver)+'</span><span class="cname">'+CARDS[c].name+'</span></div>'+
-    '<div class="icon">'+iconSVG(c,54)+'</div>'+
+    '<div class="art" style="background:'+CARDS[c].color+'">'+
+      '<span class="rose" style="width:44px;height:44px;left:-12px;top:-14px;background:#ffb3c1"></span>'+
+      '<span class="rose" style="width:34px;height:34px;right:-8px;bottom:-10px;background:#ffd9e3"></span>'+
+      iconSVG(c,66)+'</div>'+
     '<div class="eff">'+CARDS[c].eff+'</div>'+
     (opts.tag?'<div class="forcetag">'+opts.tag+'</div>':"");
-  var style='background:'+CARDS[c].color;
   if(opts.button)
-    return '<button type="button" class="bigcard'+(opts.sel?" sel":"")+'" style="'+style+'" '+
+    return '<button type="button" class="bigcard'+(opts.sel?" sel":"")+'" '+
       (opts.disabled?"disabled":"")+' onclick="'+opts.onclick+'" aria-label="'+
       esc(cardLabel(c))+'">'+inner+'</button>';
-  return '<div class="bigcard" style="'+style+'">'+inner+'</div>';}
+  return '<div class="bigcard">'+inner+'</div>';}
 function viewTargets(v,card){
   if(card===5)return v.players.filter(function(p){return p.alive&&!p.protected;});
   if(card===1||card===2||card===3||card===7)
@@ -1434,20 +1695,30 @@ function renderGame(){
     else controls='<span class="muted" style="font-weight:700">等待房主回到準備室…</span>';
   }
   var html=actionbarHTML(v,title,instr,controls);
+  html+='<div class="game-layout"><div class="game-main">';
   html+=tableHTML(v);
-  html+='<section class="card"><h2>追求者們</h2><div class="pgrid">';
-  v.players.forEach(function(p){html+=pcardHTML(v,p);});
-  html+='</div></section>';
+  /* 自己：下方中央頭像＋手牌大卡 */
+  var myIdx=0;v.players.forEach(function(p,i){if(p.seatId===v.mySeatId)myIdx=i;});
+  html+='<div class="me-zone'+(myTurn||myPending?" turn":"")+'">'+
+    (me?avatarHTML(me,myIdx):"")+
+    '<div class="sname">'+esc(me?me.name:"")+'・你</div>'+
+    (me?loveLine(v,me):"")+
+    '<div class="smeta">'+(me?connHTML(me):"")+
+    (v.phase==="play"&&me&&!me.alive?'・<b>本回合已淘汰</b>':"")+
+    (v.phase==="play"&&me&&me.alive&&me.protected?'・侍女保護中':"")+'</div>';
+  if(me&&me.discard.length)
+    html+='<div class="chips" style="justify-content:center" aria-label="你的面前棄牌">'+
+      me.discard.map(chipHTML).join("")+'</div>';
+  html+='</div>';
   if(v.phase==="play"){
-    html+='<section class="card"><h2>你的手牌</h2>';
     if(me&&!me.alive)
-      html+='<p class="instr">你本回合已淘汰，手牌已公開棄掉。等下一回合重新發牌。</p>';
+      html+='<p class="note">你的手牌已公開棄掉，等下一回合重新發牌。</p>';
     else if(myPending){
       html+=chancellorHTML(v);
     }else{
       if(v.myNotice)
         html+='<div class="privnote"><span class="tag">只有你看得到</span>'+esc(v.myNotice.text)+'</div>';
-      html+='<div class="hand">';
+      html+='<div class="hand" aria-label="你的手牌">';
       var forced=forcedCountess(v.myHand);
       v.myHand.forEach(function(c,i){
         var blocked=myTurn&&forced&&c!==8;
@@ -1459,8 +1730,12 @@ function renderGame(){
       if(myTurn)html+=pickHTML(v);
       else html+='<p class="note">還沒輪到你。記住祭司看過的牌、守衛猜錯的資訊，推測公主在哪裡。</p>';
     }
-    html+='</section>';
+  }else if(v.myHand.length){
+    html+='<div class="hand" aria-label="你結束時的手牌">';
+    v.myHand.forEach(function(c,i){html+=bigCardHTML(v,c,i,{});});
+    html+='</div>';
   }
+  html+='</div></div>'; /* scene-in / scene */
   if(v.phase==="roundEnd"||v.phase==="over"){
     var s2=v.roundSummary;
     var rows=v.players.slice().sort(function(a,b){return b.tokens-a.tokens;});
@@ -1485,10 +1760,7 @@ function renderGame(){
         '</div>';});
     html+='</section>';
   }
-  html+=countHTML(v);
-  html+='<section class="card"><h2>對局紀錄</h2><div class="log">';
-  v.log.forEach(function(line){html+='<div>'+esc(line)+'</div>';});
-  html+='</div></section>';
+  html+='</div><aside class="game-side">'+countHTML(v)+chronicleHTML(v)+'</aside></div>';
   html+='<section class="card">'+rulesHTML(v.settings.version)+'</section>';
   document.getElementById("app").innerHTML=html;}
 function render(){
