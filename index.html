@@ -626,6 +626,54 @@ table.cardtable th,table.cardtable td{overflow-wrap:anywhere}
  .themebtn{min-height:28px;padding:3px 9px;font-size:.74rem}
  .utilbar{gap:5px}
 }
+/* ===== 手機版玩家名字一律橫排：不被窄欄擠成一字一行 ===== */
+.prow .pname,.prow .pmeta,.seat .sname,.seat .smeta,.player .nm,.player .meta,
+.pcard .nm,.pcard .meta,.me-zone .sname{
+ writing-mode:horizontal-tb;text-orientation:mixed;
+ word-break:normal;overflow-wrap:break-word;line-break:strict}
+.prow .pname .turntag,.prow .pname .prottag,.prow .pname .outtag,
+.player .nm .badge{white-space:nowrap}
+@media(max-width:700px){
+ /* 牌桌改單欄，玩家區用等寬兩欄；欄寬以 minmax(0,1fr) 鎖定，
+    不讓計分膠囊／手牌數把名字欄擠窄 */
+ .stage{grid-template-columns:minmax(0,1fr)}
+ .players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
+ .prow{min-width:0;padding:9px 10px;border:1px solid rgba(160,90,60,.35);
+  border-radius:14px;background:rgba(255,252,246,.78)}
+ :root[data-theme="dark"] .prow{border-color:#5a3d4e;background:rgba(255,255,255,.06)}
+ .prow-top{flex-wrap:nowrap;gap:5px}
+ .prow .avatar{width:34px;height:34px}
+ .prow .avatar svg{width:25px;height:25px}
+ .scorepill{padding:4px 8px;font-size:.84rem;gap:5px}
+ .handct{padding:1px 6px;font-size:.72rem}
+ .prow .avatar,.scorepill,.handct{flex:0 0 auto}
+ .prow .pname{margin:6px 0 0;font-size:1rem;line-height:1.45}
+ .prow .pmeta{margin:2px 0 0;font-size:.8rem;line-height:1.5}
+ .prow .chips,.prow .know{margin-left:0}
+ /* 準備室玩家列：名字占足夠寬度橫排，狀態換到下一行也不擠名字 */
+ .player{align-items:flex-start}
+ .player .nm{flex:1 1 150px;min-width:0;line-height:1.45}
+ .player .meta{flex:0 1 auto;min-width:0}
+ .player .grow{display:none}
+ /* 選目標等含名字的按鈕同樣橫排、不擠成直條 */
+ .actbtn>span:last-child{overflow-wrap:break-word;word-break:normal}
+ .pick .opts button{flex:1 1 140px;word-break:normal;overflow-wrap:break-word}
+ .guessgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){
+ /* 極窄手機改一欄，玩家名字整行橫排 */
+ .players{grid-template-columns:minmax(0,1fr)}
+ .prow .pname,.prow .pmeta{margin-left:0}
+}
+@media(orientation:landscape) and (max-height:540px){
+ /* 橫式矮畫面左欄較窄時，名字仍整欄橫排換行 */
+ .players{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .prow{min-width:0}
+ .prow .pname,.prow .pmeta,.prow .chips,.prow .know{margin-left:0}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:700px){
+ .players{display:flex;flex-direction:column}
+}
 </style>
 </head>
 <body>
