@@ -816,6 +816,122 @@ table.cardtable th,table.cardtable td{overflow-wrap:anywhere}
  /* 筆記／計數／紀事／聊天維持在牌桌下方整寬，方便閱讀打字 */
  .below-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ===== 手機直式 BGA 式牌桌：頂部薄玩家列／薄提示／中央出牌＋牌庫最大寬／
+   底部手牌與小藥丸行動列；聊天、筆記、計數在下方。無左欄、不橫溢、電腦版不變 ===== */
+@media(max-width:900px) and (orientation:portrait){
+ .wrap{padding:4px 4px 34px}
+ .utilbar{gap:4px;margin:2px 0 5px}
+ .utilbar .themebtn,.utilbar .cornerbtn{min-height:26px;padding:2px 8px;font-size:.72rem}
+ .scene{padding:6px;border-radius:12px}
+ .scene-in{display:flex;flex-direction:column;gap:6px}
+ /* 薄提示列：回合＋狀態同一條 */
+ .topbar{order:1;gap:5px;margin:0}
+ .roundbox{flex:0 0 auto;min-width:0;padding:4px 7px;border-radius:9px}
+ .roundbox .rl{font-size:.58rem;letter-spacing:.14em}
+ .roundbox .rn{font-size:.98rem;line-height:1.15}
+ .roundbox .rn small{font-size:.64rem}
+ .roundbox .rs{font-size:.58rem;line-height:1.35}
+ .topbanner{padding:5px 8px;border-radius:9px;gap:1px 8px}
+ .topbanner .phase{font-size:.95rem;line-height:1.3}
+ .topbanner .tmeta{flex:1 1 170px;font-size:.68rem;line-height:1.45}
+ .topbanner .troom{font-size:.62rem}
+ .topbanner .copybtn{min-height:22px;padding:1px 7px;font-size:.64rem;margin-left:3px}
+ .lastaction{order:2;padding:5px 8px;gap:6px;margin:0;border-radius:9px;
+  font-size:.74rem;line-height:1.45}
+ .lastaction .latag{padding:1px 7px;font-size:.64rem}
+ /* 拆掉三欄：玩家列改頂部一排薄面板（BGA 式），中央與行動整寬上下排 */
+ .stage{display:contents}
+ .players{order:3;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+  gap:4px;min-width:0}
+ .prow{padding:5px 4px;border-radius:9px;min-width:0;text-align:left}
+ .prow.turn{border-color:#e9c46a;box-shadow:0 0 0 2px #ffd94d}
+ .prow-top{flex-wrap:wrap;gap:3px;min-width:0}
+ .prow .avatar{width:26px;height:26px;border-width:2px}
+ .prow .avatar svg{width:19px;height:19px}
+ .scorepill{padding:2px 6px;font-size:.72rem;gap:3px}
+ .handct{display:inline-block;padding:1px 5px;font-size:.64rem}
+ .cback.mini{display:none}
+ .prow .pname{margin:3px 0 0;font-size:.74rem;line-height:1.35;
+  writing-mode:horizontal-tb;word-break:normal;overflow-wrap:anywhere}
+ .prow .pname .turntag,.prow .pname .prottag,.prow .pname .outtag{
+  font-size:.58rem;padding:0 5px;white-space:nowrap}
+ .prow .pmeta{margin:1px 0 0;font-size:.6rem;line-height:1.4;
+  writing-mode:horizontal-tb;word-break:normal;overflow-wrap:anywhere}
+ .prow .chips{margin:3px 0 0;gap:3px}
+ .prow .chip{padding:0 4px;font-size:.6rem;min-height:17px;gap:2px;border-radius:6px}
+ .prow .chip .v{width:13px;height:13px;font-size:.58rem}
+ .prow .know{margin:3px 0 0;font-size:.6rem;padding:3px 4px;line-height:1.4}
+ /* 中央：訊息＋當前出牌＋牌庫，整寬最大 */
+ .centercol{order:4;min-width:0;width:100%}
+ .msgpill{padding:5px 8px;border-radius:10px;font-size:.78rem;line-height:1.45}
+ .stagebox{min-height:118px;padding:8px 6px;margin-top:6px;border-radius:12px;gap:5px}
+ .stagebox .sb-title{font-size:1rem}
+ .stagebox .sb-sub{font-size:.72rem;line-height:1.5}
+ .stagebox .miniface{width:78px;height:109px;padding:6px 7px;border-radius:9px}
+ .stagebox .miniface .mv{font-size:1.25rem}
+ .stagebox .miniface .mn{font-size:.92rem}
+ .stagebox .miniface .micon svg{width:34px;height:34px}
+ .deckrow{margin-top:6px;gap:6px 14px}
+ .cback.big{width:46px;height:65px;border-radius:7px}
+ .cback.big svg{width:26px;height:26px}
+ .deckrow .dlab{font-size:.72rem;margin-top:3px}
+ .deckrow .pubinfo{font-size:.72rem;line-height:1.5;max-width:none}
+ .deckrow .pubinfo .sub{font-size:.64rem}
+ /* 行動列：小藥丸橫排（BGA 行動列），整寬在手牌上方 */
+ .actcol{order:5;min-width:0;width:100%;display:flex;flex-direction:row;
+  flex-wrap:wrap;gap:6px;align-items:stretch}
+ .actlabel{flex:1 1 100%;font-size:.74rem;line-height:1.4}
+ .actbtn{flex:1 1 44%;min-width:0;width:auto;gap:6px;padding:6px 9px;
+  border-radius:999px;border-width:2px;min-height:44px}
+ .actbtn .aicon{width:27px;height:27px;border-radius:8px;font-size:.78rem}
+ .actbtn>span:last-child{min-width:0;overflow-wrap:anywhere;word-break:normal}
+ .actbtn .at{font-size:.82rem;line-height:1.35}
+ .actbtn .as{font-size:.64rem;line-height:1.4}
+ .actbtn.gold{flex:1 1 100%;font-size:.95rem;padding:10px 8px;line-height:1.35}
+ .actwait{flex:1 1 100%;padding:7px 9px;border-radius:999px;font-size:.8rem;line-height:1.45}
+ .actwait .as{display:inline;font-size:.68rem;margin-left:6px}
+ .guessgrid{flex:1 1 100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .guessgrid button{padding:5px 2px;font-size:.74rem;min-height:38px;border-radius:999px;
+  overflow-wrap:anywhere}
+ .actcol .chips{flex:1 1 100%;gap:4px}
+ .actcol .chip{padding:2px 7px;font-size:.72rem;min-height:22px}
+ /* 底部手牌整寬 */
+ .handzone{order:6;margin:0;padding:8px 7px 10px;border-radius:12px}
+ .handzone h2{font-size:.98rem}
+ .handzone .hsub{font-size:.74rem;line-height:1.5;margin-top:3px}
+ .handzone .hand{gap:8px;margin-top:8px;flex-wrap:nowrap}
+ .handzone .bigcard{flex:1 1 0;min-width:0;width:auto;max-width:210px;
+  min-height:clamp(172px,50vw,228px);padding:8px;border-radius:13px}
+ .handzone .bigcard .top{gap:5px;padding-right:28px}
+ .handzone .bigcard .val{width:30px;height:30px;font-size:1.05rem}
+ .handzone .bigcard .cname{font-size:1.05rem;white-space:nowrap}
+ .handzone .bigcard .cnt{font-size:.62rem;top:9px;right:7px}
+ .handzone .bigcard .art{min-height:clamp(52px,15vw,84px);margin-top:6px}
+ .handzone .bigcard .art svg{width:clamp(38px,11vw,56px);height:clamp(38px,11vw,56px)}
+ .handzone .bigcard .eff{font-size:.7rem;line-height:1.5;padding:6px 7px}
+ .handzone .bigcard .forcetag{font-size:.66rem}
+ .handzone .hand:has(>.bigcard:nth-child(3)) .bigcard{min-height:clamp(162px,47vw,214px)}
+ .handzone .hand:has(>.bigcard:nth-child(3)) .cname{font-size:.92rem}
+ .handzone .hand:has(>.bigcard:nth-child(3)) .cnt{display:none}
+ .handzone .hand:has(>.bigcard:nth-child(3)) .top{padding-right:0}
+ .handzone .hand:has(>.bigcard:nth-child(3)) .eff{font-size:.64rem}
+ .handzone .privnote{padding:8px 10px;font-size:.8rem;margin-top:8px}
+ /* 下方：筆記／計數／紀事／聊天整寬精簡 */
+ .card{padding:11px;margin-top:8px;border-radius:12px}
+ .card>h2{font-size:1rem;margin-bottom:7px}
+ .below-grid{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+ .countgrid{grid-template-columns:1fr 1fr;gap:6px}
+ .countcell{gap:6px;padding:6px 7px;border-radius:10px}
+ .countcell .cicon{width:30px;height:30px}
+ .countcell .cicon svg{width:20px;height:20px}
+ .countcell .cn{font-size:.8rem}
+ .countcell .cm{font-size:.66rem}
+ .countcell .cskill{font-size:.62rem;line-height:1.4}
+ .countcell .cleft{font-size:1.15rem}
+ .notecard textarea{min-height:64px}
+ .chatcard .chatlist{max-height:200px}
+}
 </style>
 </head>
 <body>
