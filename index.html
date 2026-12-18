@@ -2919,5 +2919,47 @@ function render(){
 })();
 render();
 </script>
+<style>
+.full-rules-bottom{box-sizing:border-box;width:100%;max-width:100%;margin:24px 0 0;padding:16px 20px 32px;background:var(--panel,#ffffff);color:var(--ink,#111111);border-top:2px solid var(--line,#c8c8c8);line-height:1.7;font-size:1rem;overflow-wrap:anywhere;word-break:break-word}
+html[data-theme="dark"] .full-rules-bottom{background:var(--panel,#111111);color:var(--ink,#ffffff)}
+.full-rules-bottom summary{cursor:pointer;font-weight:700;font-size:1.1rem;padding:10px 4px;color:inherit}
+.full-rules-bottom h3{margin:20px 0 6px;font-size:1.05rem;color:inherit}
+.full-rules-bottom p,.full-rules-bottom li{color:inherit}
+.full-rules-bottom ul,.full-rules-bottom ol{margin:6px 0 10px;padding-left:1.4em}
+.full-rules-bottom table{box-sizing:border-box;width:100%;max-width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.95rem}
+.full-rules-bottom th,.full-rules-bottom td{border:1px solid var(--line,#c8c8c8);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+@media (max-width:640px){.full-rules-bottom{padding:14px 14px 28px;font-size:.97rem}.full-rules-bottom table{font-size:.88rem}.full-rules-bottom th,.full-rules-bottom td{padding:5px 6px}}
+</style>
+<details class="full-rules-bottom"><summary>完整規則（點開／收合）</summary><h2>情書完整規則</h2>
+<h3>人數與目標（雙版本）</h3><ul>
+<li><b>經典版：</b>2～4 人，16 張牌（無間諜、無大臣；國王 6 號、女伯爵 7 號、公主 8 號）。每回合贏家得鍾情指示物 ♥，先達門檻贏整場：2 人 7 個、3 人 5 個、4 人 4 個。</li>
+<li><b>2019 六人新版：</b>2～6 人，21 張牌（多了 0 號間諜與 6 號大臣；國王 7 號、女伯爵 8 號、公主 9 號）。先達門檻贏整場：2 人 6 個、3 人 5 個、4 人 4 個、5～6 人 3 個。</li></ul>
+<h3>每回合設置</h3><p>洗勻牌庫（經典 16 張／2019 版 21 張），每人 1 張手牌，牌庫頂 1 張蓋著移出（底牌，不公開）；2 人局再翻開 3 張公開移出。上一回合贏家先攻（2019 版多位贏家時由其中最近獲勝者先攻），第一回合隨機。</p>
+<h3>流程</h3><ol>
+<li><b>你的回合：</b>順時針輪流。抽 1 張牌（手上變 2 張），選 1 張打出公開放在自己面前，強制執行效果。</li>
+<li><b>指定限制：</b>侍女保護中的玩家不能被指定；所有其他玩家都受保護時，指定型牌（守衛／祭司／男爵／國王）無效果直接棄掉；王子例外，必須指定自己。守衛不可猜守衛。</li>
+<li><b>女伯爵強制規則：</b>手牌同時有女伯爵與國王或王子，必須打出女伯爵（大臣不觸發）。</li>
+<li><b>淘汰：</b>被淘汰者公開棄掉手牌，本回合不再行動，也不能獲得指示物。棄掉公主立即淘汰——包括被王子指定棄牌時。</li></ol>
+<h3>卡牌一覽</h3><table><tr><th>2019 版</th><th>經典版</th><th>角色</th><th>張數（2019／經典）</th><th>效果</th></tr>
+<tr><td>0</td><td>—</td><td>間諜</td><td>2／—</td><td>打出時無效果。回合結束時，仍在回合中的玩家裡只有你曾打出／棄掉間諜，額外得 1 個鍾情指示物。</td></tr>
+<tr><td>1</td><td>1</td><td>守衛</td><td>6／5</td><td>指定一名其他玩家，猜他的手牌牌名（不可猜守衛）；猜中，對方淘汰。</td></tr>
+<tr><td>2</td><td>2</td><td>祭司</td><td>2／2</td><td>看一名其他玩家的手牌（只有你看得到）。</td></tr>
+<tr><td>3</td><td>3</td><td>男爵</td><td>2／2</td><td>與一名其他玩家私下比較手牌數字，數字小者淘汰；相同則無人淘汰。</td></tr>
+<tr><td>4</td><td>4</td><td>侍女</td><td>2／2</td><td>直到你下回合開始前，你免疫一切效果，不能被指定。</td></tr>
+<tr><td>5</td><td>5</td><td>王子</td><td>2／2</td><td>指定任一玩家（含自己），公開棄掉手牌並抽一張新牌；棄到公主則淘汰。牌庫空時抽底牌。</td></tr>
+<tr><td>6</td><td>—</td><td>大臣</td><td>2／—</td><td>從牌庫抽 2 張，手上 3 張選 1 張保留，其餘 2 張自選順序放回牌庫底。</td></tr>
+<tr><td>7</td><td>6</td><td>國王</td><td>1／1</td><td>與一名其他玩家交換手牌。</td></tr>
+<tr><td>8</td><td>7</td><td>女伯爵</td><td>1／1</td><td>打出時無效果。但手牌同時有女伯爵與國王或王子時，必須打出女伯爵。</td></tr>
+<tr><td>9</td><td>8</td><td>公主</td><td>1／1</td><td>棄掉公主，你立即淘汰。留到最後數字最大。</td></tr></table>
+<h3>回合結束與勝負</h3><ul>
+<li>只剩 1 名玩家未淘汰，該人得 1 個指示物。</li>
+<li>或牌庫抽完且某玩家完成回合，仍在回合中的玩家公開手牌，數字最大者得 1 個。經典版平手時比面前棄牌數字總和，大者勝；再平手各得 1 個（本網頁版標註）。2019 版平手各得 1 個（不比棄牌總和）。</li>
+<li><b>間諜獎勵（僅 2019 版）：</b>結算後，仍在回合中的玩家裡若只有一人曾打出／棄掉間諜（一或兩張都算），該人額外得 1 個；兩人以上則無人得；被淘汰者不計。</li>
+<li><b>整場獲勝：</b>有人達門檻即贏整場；多人同時達門檻，指示物多者勝，再平手並列獲勝。</li></ul>
+<h3>隱藏資訊與網頁版操作</h3><ul>
+<li>手牌只給本人；祭司查看只給查看者；男爵比較只給雙方；底牌不給任何人（王子在牌庫空時抽底牌）；大臣抽的牌與放回順序只給本人。棄牌、淘汰、保護狀態、指示物、牌庫剩餘與卡牌計數表都是公開的。</li>
+<li>機器人難度簡單／中等／困難／專家，機器人不偷看他人手牌；速度超慢／慢／中（預設）／快。全真人對局不顯示機器人難度。</li>
+<li>切到背景不會被踢，回來自動同步；房主斷線由最早加入的在線真人接手主持，遊戲繼續。點左側玩家面前的卡牌可看技能／效果。</li></ul>
+</details>
 </body>
 </html>
