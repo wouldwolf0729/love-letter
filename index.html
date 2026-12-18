@@ -707,6 +707,115 @@ table.cardtable th,table.cardtable td{overflow-wrap:anywhere}
  .lastaction{margin-bottom:8px;padding:7px 11px}
  .chatcard .chatlist{max-height:150px}
 }
+/* ===== 手機直式＝縮小版電腦牌桌：頂部精簡／左玩家列／中央出牌與牌庫／
+   右行動欄／底部大手牌（與電腦版同一排法，整體等比縮小；電腦版不變） ===== */
+@media(max-width:900px) and (orientation:portrait),
+       (max-width:699px) and (orientation:landscape) and (max-height:540px){
+ .wrap{padding:6px 6px 36px}
+ .utilbar{gap:5px;margin-bottom:6px}
+ .utilbar .themebtn,.utilbar .cornerbtn{min-height:27px;padding:3px 9px;font-size:.74rem}
+ .scene{padding:10px 7px 12px;border-radius:16px}
+ /* 頂部：回合框＋狀態橫幅並排，精簡字級 */
+ .topbar{gap:6px;margin-bottom:8px}
+ .roundbox{min-width:0;flex:0 0 clamp(54px,15vw,76px);padding:6px 4px;border-radius:12px}
+ .roundbox .rl{font-size:.62rem;letter-spacing:.18em}
+ .roundbox .rn{font-size:clamp(1rem,4.4vw,1.35rem)}
+ .roundbox .rn small{font-size:.68rem}
+ .roundbox .rs{font-size:.62rem;line-height:1.4}
+ .topbanner{padding:7px 10px;border-radius:12px;gap:2px 10px}
+ .topbanner .phase{font-size:clamp(.98rem,4.4vw,1.2rem);line-height:1.35}
+ .topbanner .tmeta{flex:1 1 180px;font-size:clamp(.7rem,3vw,.82rem);line-height:1.5}
+ .topbanner .troom{font-size:.68rem;overflow-wrap:anywhere}
+ .topbanner .copybtn{min-height:24px;padding:2px 8px;font-size:.68rem;margin-left:4px}
+ .lastaction{padding:7px 9px;gap:7px;margin-bottom:8px;border-radius:12px;
+  font-size:clamp(.76rem,3.2vw,.88rem);line-height:1.5}
+ .lastaction .latag{padding:2px 8px;font-size:.68rem}
+ /* 三欄牌桌：左玩家／中央／右行動，欄寬鎖定不橫溢 */
+ .stage{grid-template-columns:minmax(0,28%) minmax(0,1fr) minmax(0,28%);
+  gap:clamp(5px,1.6vw,10px)}
+ .players{display:flex;flex-direction:column;gap:8px;min-width:0}
+ .centercol,.actcol{min-width:0}
+ /* 左欄精簡玩家卡：名字一律橫排，太長就橫向換行，絕不一字一行 */
+ .prow{padding:7px 6px;border:1px solid rgba(160,90,60,.35);border-radius:12px;
+  background:rgba(255,252,246,.82);min-width:0}
+ :root[data-theme="dark"] .prow{border-color:#5a3d4e;background:rgba(255,255,255,.06)}
+ .prow-top{flex-wrap:wrap;gap:4px;min-width:0}
+ .prow .avatar{width:clamp(28px,8vw,42px);height:clamp(28px,8vw,42px);border-width:2px}
+ .prow .avatar svg{width:72%;height:72%}
+ .scorepill{padding:3px 7px;font-size:clamp(.72rem,3vw,.9rem);gap:4px}
+ /* 手牌張數已寫在下方狀態列，左欄不再重複顯示，讓底部手牌盡量同屏 */
+ .handct{display:none}
+ .cback.mini{display:none}
+ .prow .pname{margin:5px 0 0;font-size:clamp(.8rem,3.5vw,1rem);line-height:1.4;
+  writing-mode:horizontal-tb;word-break:normal;overflow-wrap:anywhere}
+ .prow .pname .turntag,.prow .pname .prottag,.prow .pname .outtag{
+  font-size:.64rem;padding:1px 7px;white-space:nowrap}
+ .prow .pmeta{margin:2px 0 0;font-size:clamp(.66rem,2.8vw,.78rem);line-height:1.45;
+  writing-mode:horizontal-tb;word-break:normal;overflow-wrap:anywhere}
+ .prow .chips{margin:5px 0 0;gap:4px}
+ .prow .chip{padding:1px 6px;font-size:.68rem;min-height:20px;gap:3px}
+ .prow .chip .v{width:15px;height:15px;font-size:.64rem}
+ .prow .know{margin:5px 0 0;font-size:.68rem;padding:4px 6px;line-height:1.45}
+ /* 中央：訊息／當前出牌／牌庫 */
+ .msgpill{padding:7px 9px;border-radius:16px;font-size:clamp(.76rem,3.3vw,.92rem);line-height:1.5}
+ .stagebox{min-height:clamp(138px,38vw,190px);padding:10px 6px;margin-top:8px;
+  border-radius:14px;gap:7px}
+ .stagebox .sb-title{font-size:clamp(.98rem,4.2vw,1.15rem)}
+ .stagebox .sb-sub{font-size:clamp(.7rem,3vw,.84rem);line-height:1.55}
+ .stagebox .miniface{width:clamp(60px,17vw,84px);height:clamp(84px,23.8vw,118px);
+  padding:6px 7px;border-radius:9px}
+ .stagebox .miniface .mv{font-size:clamp(1.05rem,4.6vw,1.4rem)}
+ .stagebox .miniface .mn{font-size:clamp(.82rem,3.6vw,1rem)}
+ .stagebox .miniface .micon svg{width:clamp(26px,8vw,38px);height:clamp(26px,8vw,38px)}
+ .deckrow{margin-top:9px;gap:7px 10px}
+ .cback.big{width:clamp(44px,13vw,64px);height:clamp(62px,18.4vw,90px);border-radius:8px}
+ .cback.big svg{width:55%;height:55%}
+ .deckrow .dlab{font-size:clamp(.7rem,3vw,.85rem);margin-top:4px}
+ .deckrow .pubinfo{font-size:clamp(.7rem,3vw,.85rem);line-height:1.55;max-width:none}
+ .deckrow .pubinfo .sub{font-size:.66rem}
+ /* 右欄行動按鈕 */
+ .actcol{gap:8px}
+ .actlabel{font-size:clamp(.74rem,3.2vw,.88rem);line-height:1.45}
+ .actbtn{gap:7px;padding:8px;border-radius:18px;border-width:2px;min-width:0}
+ .actbtn .aicon{width:clamp(26px,7.5vw,36px);height:clamp(26px,7.5vw,36px);
+  border-radius:9px;font-size:clamp(.76rem,3.2vw,.95rem)}
+ .actbtn>span:last-child{min-width:0;overflow-wrap:anywhere;word-break:normal}
+ .actbtn .at{font-size:clamp(.8rem,3.5vw,.98rem);line-height:1.4}
+ .actbtn .as{font-size:clamp(.66rem,2.8vw,.78rem);line-height:1.45}
+ .actbtn.gold{font-size:clamp(.84rem,3.7vw,1.02rem);padding:11px 6px;line-height:1.4}
+ .actwait{padding:9px 8px;border-radius:18px;font-size:clamp(.78rem,3.4vw,.92rem);line-height:1.5}
+ .actwait .as{font-size:clamp(.66rem,2.8vw,.78rem)}
+ .guessgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .guessgrid button{padding:6px 2px;font-size:clamp(.7rem,3vw,.84rem);min-height:40px;
+  border-radius:14px;overflow-wrap:anywhere}
+ .actcol .chips{gap:4px}
+ .actcol .chip{padding:2px 7px;font-size:.72rem;min-height:22px}
+ /* 底部大手牌：2 張（大臣 3 張）同排，與電腦版一樣在牌桌下方整寬 */
+ .handzone{margin-top:10px;padding:11px 8px 13px;border-radius:16px}
+ .handzone h2{font-size:clamp(1rem,4.4vw,1.16rem)}
+ .handzone .hsub{font-size:clamp(.76rem,3.2vw,.88rem);line-height:1.55;margin-top:4px}
+ .handzone .hand{gap:8px;margin-top:10px;flex-wrap:nowrap}
+ .handzone .bigcard{flex:1 1 0;min-width:0;width:auto;max-width:190px;
+  min-height:clamp(196px,54vw,242px);padding:9px 9px 8px;border-radius:14px}
+ .handzone .bigcard .top{gap:6px;padding-right:30px}
+ .handzone .bigcard .val{width:clamp(28px,8vw,34px);height:clamp(28px,8vw,34px);
+  font-size:clamp(1.02rem,4.4vw,1.22rem)}
+ .handzone .bigcard .cname{font-size:clamp(1rem,4.4vw,1.22rem);white-space:nowrap}
+ .handzone .bigcard .cnt{font-size:.64rem;top:10px;right:8px}
+ .handzone .bigcard .art{min-height:clamp(58px,17vw,92px);margin-top:7px}
+ .handzone .bigcard .art svg{width:clamp(40px,12vw,62px);height:clamp(40px,12vw,62px)}
+ .handzone .bigcard .eff{font-size:clamp(.7rem,3vw,.8rem);line-height:1.5;padding:6px 7px}
+ .handzone .bigcard .forcetag{font-size:.68rem}
+ /* 大臣 3 張時再縮一級，仍同排看得清 */
+ .handzone .hand:has(>.bigcard:nth-child(3)) .bigcard{min-height:clamp(178px,50vw,226px)}
+ .handzone .hand:has(>.bigcard:nth-child(3)) .cname{font-size:clamp(.88rem,3.8vw,1.05rem)}
+ .handzone .hand:has(>.bigcard:nth-child(3)) .cnt{display:none}
+ .handzone .hand:has(>.bigcard:nth-child(3)) .top{padding-right:0}
+ .handzone .hand:has(>.bigcard:nth-child(3)) .eff{font-size:clamp(.64rem,2.7vw,.74rem)}
+ .handzone .privnote{padding:9px 11px;font-size:.84rem}
+ /* 筆記／計數／紀事／聊天維持在牌桌下方整寬，方便閱讀打字 */
+ .below-grid{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -1591,7 +1700,7 @@ function scheduleBots(){
       if(!cur||cur.seatId!==actor.seatId||!botLike(cur))return;
       var mv=botChoose(G,cur);
       doPlay(cur.seatId,mv.idx,mv.targetId,mv.guess);
-    }},(1000+Math.random()*800)*SPEEDS[speedOf(G.settings)].factor);}
+    }},SPEEDS[speedOf(G.settings)].factor*1000);}
 
 /* ---------- 加入 / 離開 ---------- */
 function joinRoom(name,code){
