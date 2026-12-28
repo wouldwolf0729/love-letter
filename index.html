@@ -3128,5 +3128,141 @@ html[data-theme="dark"] .full-rules-bottom{background:var(--panel,#111111);color
   else start();
 })();
 </script>
+<!-- cover-restyle-v1 全版主題封面＋玩法指南／設定（原創 CSS/SVG，無外部圖） -->
+<style>
+#cover-restyle-v1{position:fixed;inset:0;z-index:9000;overflow-y:auto;overflow-x:hidden;font-family:"Noto Sans TC",system-ui,sans-serif;color:#fff;text-align:center;padding:18px 14px 28px;box-sizing:border-box}
+#cover-restyle-v1 *{box-sizing:border-box}
+#cover-restyle-v1 .cr-icons{position:absolute;top:14px;right:14px;display:flex;gap:10px;z-index:3}
+#cover-restyle-v1 .cr-icon{width:48px;height:48px;border-radius:50%;border:3px solid #d9a441;background:rgba(10,40,50,.82);color:#ffd98a;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#cover-restyle-v1 h1{margin:34px 64px 2px;font-size:clamp(44px,11vw,84px);font-weight:900;letter-spacing:.06em;line-height:1.08;text-shadow:0 4px 0 rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.45)}
+#cover-restyle-v1 .cr-sub{font-weight:700;letter-spacing:.18em;text-shadow:0 2px 8px rgba(0,0,0,.6);margin:4px 0 2px}
+#cover-restyle-v1 .cr-scene{max-width:620px;margin:0 auto;animation:cr-bob 3.2s ease-in-out infinite}
+#cover-restyle-v1 .cr-scene svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+@keyframes cr-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#cover-restyle-v1 .cr-panel{max-width:540px;margin:2px auto 0;display:flex;flex-direction:column;gap:12px}
+#cover-restyle-v1 .cr-name{display:flex;align-items:center;gap:10px;background:rgba(8,30,40,.72);border:2px solid rgba(217,164,65,.85);border-radius:14px;padding:8px 14px;font-weight:700}
+#cover-restyle-v1 .cr-name input{flex:1;min-width:0;border:0;border-radius:9px;padding:10px 12px;font-size:17px}
+#cover-restyle-v1 .cr-btn{border-radius:14px;padding:17px 18px;font-size:clamp(21px,5.4vw,27px);font-weight:900;letter-spacing:.14em;cursor:pointer;border:3px solid #d9a441;box-shadow:0 6px 16px rgba(0,0,0,.38)}
+#cover-restyle-v1 .cr-create{background:linear-gradient(180deg,#ffe08a,#e9a93c 55%,#c47f16);color:#4a2c05}
+#cover-restyle-v1 .cr-join{background:linear-gradient(180deg,#14505e,#0a2e3a);color:#fff}
+#cover-restyle-v1 .cr-quick{align-self:center;background:rgba(8,30,40,.66);color:#ffe9b8;border:2px solid rgba(255,233,184,.7);border-radius:999px;padding:8px 20px;font-size:16px;font-weight:700;cursor:pointer}
+.cr-modal{position:fixed;inset:0;z-index:9100;background:rgba(4,18,24,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.cr-modal.open{display:flex}
+.cr-box{background:linear-gradient(180deg,#10333f,#0a2530);color:#fff7e0;border:3px solid #d9a441;border-radius:18px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto;padding:20px 22px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-family:"Noto Sans TC",system-ui,sans-serif}
+.cr-box h2{margin:0 48px 14px 0;color:#ffd98a;font-size:28px;letter-spacing:.1em}
+.cr-x{float:right;width:42px;height:42px;border-radius:50%;border:3px solid #d9a441;background:#0a2e3a;color:#ffd98a;font-size:20px;font-weight:900;cursor:pointer}
+.cr-sec{display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(217,164,65,.4);text-align:left}
+.cr-sec .cr-ic{font-size:30px;flex:0 0 44px;text-align:center}
+.cr-sec h3{margin:0 0 5px;color:#ffd98a;font-size:19px}
+.cr-sec p{margin:0;line-height:1.65;font-size:16px}
+.cr-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid rgba(217,164,65,.4);font-size:18px;font-weight:700;text-align:left}
+.cr-toggle{min-width:92px;padding:10px 16px;border-radius:11px;border:3px solid #d9a441;background:#0a2e3a;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.cr-toggle.on{background:linear-gradient(180deg,#3fb6a8,#1e7d74)}
+.cr-row input[type=range]{flex:1;accent-color:#e9a93c;min-width:90px}
+.cr-guide-btn{width:100%;margin-top:16px;padding:14px;border-radius:12px;border:3px solid #d9a441;background:#0a2e3a;color:#ffe9b8;font-size:19px;font-weight:900;cursor:pointer}
+html.cr-reduce-motion *,html.cr-reduce-motion *::before,html.cr-reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media (max-width:480px){#cover-restyle-v1 h1{margin-top:52px}#cover-restyle-v1 .cr-icon{width:44px;height:44px}}
+</style>
+<div id="cover-restyle-v1" style="background:linear-gradient(180deg,#3a2b5c 0%,#7a3b69 48%,#c96f7b 78%,#f2c99a 100%)">
+ <div class="cr-icons">
+  <button class="cr-icon" id="cr-book" aria-label="玩法指南" title="玩法指南"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></button>
+  <button class="cr-icon" id="cr-gear" aria-label="設定" title="設定"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></button>
+ </div>
+ <h1>情書</h1><div class="cr-sub">LOVE LETTER · 經典 2–4 人／2019 版 2–6 人</div>
+ <div class="cr-scene"><svg viewBox="0 0 600 340" aria-hidden="true"><circle cx="492" cy="56" r="30" fill="#fff3d6"/><g fill="#2e2148"><rect x="205" y="150" width="190" height="190"/><rect x="150" y="105" width="62" height="235"/><rect x="388" y="105" width="62" height="235"/></g><g fill="#8e2f4f"><polygon points="140,108 181,52 222,108"/><polygon points="378,108 419,52 460,108"/><polygon points="255,152 300,92 345,152"/></g><g fill="#ffd98a"><rect x="172" y="150" width="18" height="30" rx="9"/><rect x="410" y="150" width="18" height="30" rx="9"/><rect x="291" y="205" width="18" height="34" rx="9"/></g><g transform="rotate(-6 300 292)"><rect x="205" y="252" width="190" height="86" rx="8" fill="#fff7ea" stroke="#b9770e" stroke-width="4"/><path d="M205 258 L300 318 L395 258" fill="none" stroke="#b9770e" stroke-width="4"/><circle cx="300" cy="312" r="17" fill="#c2183f"/><path d="M300 322 c-14-10-20-16-12-24 5-5 12-2 12 3 0-5 7-8 12-3 8 8 2 14-12 24Z" fill="#fff"/></g><g fill="#e0113a"><circle cx="105" cy="292" r="17"/><circle cx="495" cy="292" r="17"/></g><g stroke="#2e7d4f" stroke-width="6" stroke-linecap="round"><path d="M105 309 v24 M495 309 v24"/></g></svg></div>
+ <div class="cr-panel">
+  <label class="cr-name">暱稱<input id="cr-name-input" placeholder="輸入你的暱稱" maxlength="12" autocomplete="off"></label>
+  <button class="cr-btn cr-create" id="cr-create">建立房間</button>
+  <button class="cr-btn cr-join" id="cr-join">加入房間</button>
+  <button class="cr-quick" id="cr-quick">快速單人／其他設定</button>
+ </div>
+</div>
+<div class="cr-modal" id="cr-guide" role="dialog" aria-label="玩法指南"><div class="cr-box">
+ <button class="cr-x" aria-label="關閉">✕</button><h2>玩法指南</h2><div class="cr-sec"><div class="cr-ic">👥</div><div><h3>雙版本</h3><p>經典版 2～4 人、16 張牌；2019 六人新版 2～6 人、21 張牌（多了間諜與大臣）。建立房間時可選版本。先集滿鍾情指示物門檻者贏整場。</p></div></div><div class="cr-sec"><div class="cr-ic">💌</div><div><h3>流程</h3><p>每人 1 張手牌，牌庫頂 1 張蓋著移出。輪到你抽 1 張（手上 2 張），選 1 張打出並強制執行效果。</p></div></div><div class="cr-sec"><div class="cr-ic">🃏</div><div><h3>卡牌效果</h3><p>守衛猜牌、祭司看牌、男爵比大小、侍女保護、王子棄牌重抽、國王換牌；2019 版另有間諜獎勵與大臣抽 2 留 1。守衛不可猜守衛。</p></div></div><div class="cr-sec"><div class="cr-ic">🌹</div><div><h3>特殊規則</h3><p>手牌同時有女伯爵與國王或王子，必須打出女伯爵。棄掉公主立即淘汰，包括被王子指定棄牌時。侍女保護中的玩家不能被指定。</p></div></div><div class="cr-sec"><div class="cr-ic">🏆</div><div><h3>勝負</h3><p>只剩 1 人未淘汰，或牌庫抽完後手牌數字最大者，得 1 個鍾情指示物；先達門檻（依人數與版本）贏整場。</p></div></div>
+</div></div>
+<div class="cr-modal" id="cr-settings" role="dialog" aria-label="設定"><div class="cr-box">
+ <button class="cr-x" aria-label="關閉">✕</button><h2>設定</h2>
+ <div class="cr-row"><span>遊戲音效</span><button class="cr-toggle" id="cr-sound">開啟</button></div>
+ <div class="cr-row"><span>總音量</span><input type="range" id="cr-vol" min="0" max="100" step="1"><span id="cr-vol-txt">100%</span></div>
+ <div class="cr-row"><span>減少動畫</span><button class="cr-toggle" id="cr-reduce">關閉</button></div>
+ <div class="cr-row"><span>主題（淺色／深色）</span><button class="cr-toggle" id="cr-theme">淺色</button></div>
+ <button class="cr-guide-btn" id="cr-to-guide">玩法指南</button>
+</div></div>
+<script>
+(function(){
+"use strict";
+var KEY="cover-settings-v1", S={sound:true,volume:100,reduce:false};
+try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");if(typeof s.sound==="boolean")S.sound=s.sound;if(typeof s.volume==="number")S.volume=Math.max(0,Math.min(100,s.volume));if(typeof s.reduce==="boolean")S.reduce=s.reduce;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function gainVal(){return S.sound?S.volume/100:0;}
+var gains=[];
+try{
+ var AC=window.AudioNode&&AudioNode.prototype;
+ if(AC&&AC.connect&&!AC.__crPatched){var orig=AC.connect;AC.__crPatched=true;
+  AC.connect=function(dest){try{if(dest&&this.context&&dest===this.context.destination){var g=this.context.createGain();g.gain.value=gainVal();gains.push(g);orig.call(this,g);orig.call(g,dest);return dest;}}catch(e){}return orig.apply(this,arguments);};}
+}catch(e){}
+function applySound(){gains.forEach(function(g){try{g.gain.value=gainVal();}catch(e){}});
+ document.querySelectorAll("audio,video").forEach(function(m){try{m.muted=!S.sound;if(S.sound)m.volume=S.volume/100;}catch(e){}});}
+function applyReduce(){document.documentElement.classList.toggle("cr-reduce-motion",!!S.reduce);}
+applyReduce();
+var cover=document.getElementById("cover-restyle-v1");
+var guide=document.getElementById("cr-guide"), settings=document.getElementById("cr-settings");
+function open(m){m.classList.add("open");} function close(m){m.classList.remove("open");}
+document.getElementById("cr-book").addEventListener("click",function(){open(guide);});
+document.getElementById("cr-gear").addEventListener("click",function(){syncSettings();open(settings);});
+[guide,settings].forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)close(m);});
+ m.querySelector(".cr-x").addEventListener("click",function(){close(m);});});
+document.getElementById("cr-to-guide").addEventListener("click",function(){close(settings);open(guide);});
+var sndBtn=document.getElementById("cr-sound"), vol=document.getElementById("cr-vol"), volTxt=document.getElementById("cr-vol-txt"),
+    redBtn=document.getElementById("cr-reduce"), themeBtn=document.getElementById("cr-theme");
+function syncSettings(){sndBtn.textContent=S.sound?"開啟":"關閉";sndBtn.classList.toggle("on",S.sound);
+ vol.value=S.volume;volTxt.textContent=S.volume+"%";
+ redBtn.textContent=S.reduce?"開啟":"關閉";redBtn.classList.toggle("on",S.reduce);
+ var t=document.documentElement.getAttribute("data-theme")||"light";
+ themeBtn.textContent=(t==="dark"?"深色":"淺色");themeBtn.classList.toggle("on",t==="dark");}
+sndBtn.addEventListener("click",function(){S.sound=!S.sound;save();applySound();syncSettings();beep();});
+vol.addEventListener("input",function(){S.volume=+vol.value;save();applySound();syncSettings();});
+vol.addEventListener("change",function(){beep();});
+redBtn.addEventListener("click",function(){S.reduce=!S.reduce;save();applyReduce();syncSettings();});
+themeBtn.addEventListener("click",function(){
+ var t=(document.documentElement.getAttribute("data-theme")==="dark")?"light":"dark";
+ document.documentElement.setAttribute("data-theme",t);
+ try{localStorage.setItem("bg-theme",t);localStorage.setItem("board-games-theme",t);}catch(e){}
+ var btns=[].slice.call(document.querySelectorAll("button")).filter(function(b){return !cover.contains(b)&&!guide.contains(b)&&!settings.contains(b)&&(b.textContent.indexOf("深色主題")>=0||b.textContent.indexOf("淺色主題")>=0);});
+ if(btns.length&&((t==="dark")!==(btns[0].textContent.indexOf("深色")>=0&&document.documentElement.getAttribute("data-theme")==="dark"&&btns[0].textContent.indexOf("淺色")<0))){}
+ syncSettings();});
+function beep(){if(!S.sound||S.volume===0)return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+ var ctx=beep._c||(beep._c=new C());var o=ctx.createOscillator(),g=ctx.createGain();
+ o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.12);}catch(e){}}
+function nameInputs(){return [].slice.call(document.querySelectorAll("input")).filter(function(i){
+ return !cover.contains(i)&&i.placeholder&&i.placeholder.indexOf("例如")===0;});}
+var crName=document.getElementById("cr-name-input");
+function syncName(v){nameInputs().forEach(function(i){if(i.value!==v){i.value=v;
+ i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}));}});}
+crName.addEventListener("input",function(){syncName(crName.value);});
+setTimeout(function(){var ns=nameInputs();for(var i=0;i<ns.length;i++){if(ns[i].value){crName.value=ns[i].value;break;}}applySound();},600);
+var dismissed=false, sawGame=false;
+function visible(el){if(!el)return false;var r=el.getBoundingClientRect();var st=getComputedStyle(el);
+ return r.width>0&&r.height>0&&st.display!=="none"&&st.visibility!=="hidden";}
+function origButtons(txt){return [].slice.call(document.querySelectorAll("button")).filter(function(b){
+ return !cover.contains(b)&&b.textContent.replace(/\s+/g,"").indexOf(txt)>=0&&visible(b);});}
+function reveal(mode){dismissed=true;cover.style.display="none";window.scrollTo(0,0);
+ syncName(crName.value);
+ setTimeout(function(){
+  var target=null;
+  if(mode==="join"){var code=document.querySelector('input[placeholder="ABCD"]');target=code;}
+  if(!target){var bs=origButtons(mode==="join"?"加入房間":"建立房間");target=bs[0];}
+  if(target){target.scrollIntoView({block:"center"});if(target.tagName==="INPUT")target.focus({preventScroll:true});}
+ },60);}
+document.getElementById("cr-create").addEventListener("click",function(){beep();reveal("create");});
+document.getElementById("cr-join").addEventListener("click",function(){beep();reveal("join");});
+document.getElementById("cr-quick").addEventListener("click",function(){beep();reveal("quick");});
+setInterval(function(){
+ var inGame=origButtons("中止").length>0||origButtons("離開房間").length>0;
+ if(inGame){sawGame=true;if(cover.style.display!=="none")cover.style.display="none";return;}
+ if(sawGame&&!inGame&&origButtons("建立房間").length>0){sawGame=false;dismissed=false;cover.style.display="";}
+},900);
+})();
+</script>
 </body>
 </html>
